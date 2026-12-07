@@ -1,0 +1,95 @@
+# boardcheck board file for LV main switchboard A (bus MSB_A in site_sld.dxf).
+# Circuit ids are the breaker tags in the drawing; the pipeline checks that they match.
+# Every number is synthetic and illustrative. None is maker data, a tested design or a real
+# project. Replace each value and evidence reference with your own sources.
+id: MSB_A
+description: >
+  Synthetic 1250 A LV main switchboard for compute hall A: an incomer section with a 1600 A
+  frame ACB, a feeder section with two MCCBs (compute row 1 and cooling plant), and a cable
+  zone. Containerised, naturally ventilated.
+rated_current_a: 1250
+ambient_c: 35
+forced_ventilation: false
+rdf: 0.8
+verification_route: auto
+compartments:
+  - id: S1-incomer
+    height_m: 2.0
+    width_m: 0.8
+    depth_m: 0.8
+    installation_type: 2
+    surfaces: {top: exposed, front: exposed, rear: exposed, left: exposed, right: central}
+    inlet_area_cm2: 200
+    outlet_area_cm2: 250
+  - id: S2-feeders
+    height_m: 2.0
+    width_m: 0.8
+    depth_m: 0.8
+    installation_type: 3
+    surfaces: {top: exposed, front: exposed, rear: exposed, left: central, right: central}
+    horizontal_partitions: 1
+    partition_open_area_pct: 60
+  - id: S3-cables
+    height_m: 2.0
+    width_m: 0.6
+    depth_m: 0.8
+    installation_type: 2
+    surfaces: {top: exposed, front: exposed, rear: exposed, left: central, right: exposed}
+circuits:
+  - id: Q_A
+    role: incoming
+    compartment: S1-incomer
+    inc_a: 1250
+    device: {description: "ACB, 1600 A frame (synthetic data)", free_air_rating_a: 1600,
+             pn_w: 300, pn_at_a: 1600}
+    height_fraction: 0.4
+    max_air_temp_c: 60
+    evidence: "synthetic illustrative value; use the maker's loss and derating tables"
+  - {id: Q_A1, compartment: S2-feeders, inc_a: 500, height_fraction: 0.75, max_air_temp_c: 55,
+     device: {description: "MCCB, 630 A frame (synthetic data)", free_air_rating_a: 630,
+              pn_w: 90, pn_at_a: 630}, evidence: "synthetic illustrative value"}
+  - {id: Q_A2, compartment: S2-feeders, inc_a: 320, height_fraction: 0.35, max_air_temp_c: 55,
+     device: {description: "MCCB, 400 A frame (synthetic data)", free_air_rating_a: 400,
+              pn_w: 60, pn_at_a: 400}, evidence: "synthetic illustrative value"}
+conductors:
+  - {id: main-bus-S1, compartment: S1-incomer, material: copper, width_mm: 80, thickness_mm: 10,
+     bars_per_phase: 2, length_m: 0.8, current_a: 1000, ac_factor: 1.1,
+     evidence: "geometry of the synthetic design; ac_factor 1.1 is an assumption"}
+  - {id: main-bus-S2, compartment: S2-feeders, material: copper, width_mm: 80, thickness_mm: 10,
+     bars_per_phase: 1, length_m: 0.8, current_a: 660, ac_factor: 1.1,
+     evidence: "geometry of the synthetic design"}
+  - {id: dropper-S2, compartment: S2-feeders, material: copper, width_mm: 50, thickness_mm: 10,
+     length_m: 1.6, current_a: 660, ac_factor: 1.05, evidence: "geometry of the synthetic design"}
+  - {id: incomer-links, compartment: S1-incomer, loss_w: 35,
+     evidence: "synthetic allowance for connections and terminals"}
+other_losses:
+  - {id: meter-and-control, compartment: S1-incomer, loss_w: 25,
+     evidence: "synthetic allowance for a power meter, CTs, protection relay I/O and control wiring"}
+confirmations:
+  eddy_losses_negligible: true
+  even_loss_distribution: true
+  air_circulation_unimpeded: true
+design:
+  form: 3b
+  ip: IP54
+  ip_evidence: "synthetic: assembly IP assessment reference to be added"
+  short_circuit:
+    icw_ka: 25
+    icw_s: 1
+    ipk_ka: 52.5
+    basis: reference_design
+    reference_design: {id: "REF-B (synthetic)", icw_ka: 25, icw_s: 1, ipk_ka: 52.5,
+                       report: "synthetic placeholder: tested reference design report"}
+    checklist: {"1": true, "2": true, "3": true, "4": true, "5": true, "6": true, "7": true,
+                "8": true, "9": true, "10": true}
+  arc:
+    approach: separation
+    separation_confirmed: null
+  busbar_material: copper
+requirements:
+  rated_current_a: 1250
+  icw_ka: 25
+  icw_s: 1
+  form: 3b
+  ip: IP54
+  ambient_max_c: 35

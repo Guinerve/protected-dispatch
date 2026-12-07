@@ -1,0 +1,60 @@
+# Candidate design fixes for the remediation loop. Each is an overlay (same rules as
+# overlay.yaml) applied on top of the base network. Values are synthetic and illustrative.
+fixes:
+  - id: island-group
+    title: "Setting group 'island' applied when the site enters a set-free or one-set mode"
+    kind: settings
+    description: >
+      Adds a second setting group to the incomers Q_A and Q_B (short-time pickup 1.5 x Ir
+      instead of 4 x Ir) and to the compute feeder Q_A1 (4 x Ir instead of 5 x Ir). The modes
+      BESS and G1 intend the island group. Under the strict policy the old group must also be
+      safe, because the group change can lag the mode change.
+    note: "Needs a group-change command from the site controller to every trip unit."
+    overlay:
+      add_setting_groups:
+        Q_A: {island: {ir_a: 1250, tr_s: 12, isd_x: 1.5, tsd_s: 0.4}}
+        Q_B: {island: {ir_a: 1250, tr_s: 12, isd_x: 1.5, tsd_s: 0.4}}
+        Q_A1: {island: {ir_a: 500, tr_s: 6, isd_x: 4.0, tsd_s: 0.2}}
+      patch_modes:
+        BESS: {setting_group: island}
+        G1: {setting_group: island}
+
+  - id: low-set-one-group
+    title: "Lower short-time pickups in the only setting group"
+    kind: settings
+    description: >
+      Keeps one setting group and lowers the short-time pickups permanently: Q_A and Q_B to
+      1.5 x Ir, Q_A1 to 4 x Ir. No group change can lag, because there is none.
+    note: >-
+      Faultline does not check load pickup, motor starting or transformer inrush. A 1.5 x Ir
+      (1875 A) short-time pickup on a 1250 A incomer must be checked against them before use.
+    overlay:
+      patch_settings:
+        Q_A: {normal: {isd_x: 1.5}}
+        Q_B: {normal: {isd_x: 1.5}}
+        Q_A1: {normal: {isd_x: 4.0}}
+
+  - id: pcs-2pu
+    title: "Grid-forming PCS with a 2 pu short-time current rating for 3 s"
+    kind: hardware
+    description: >
+      Replaces the BESS power conversion system with one that holds 2.0 pu for 3 s (an
+      oversized PCS or a fault-current module). Protection settings unchanged.
+    note: "Hardware cost; the 2 pu for 3 s figure is a design target, not a product's rating."
+    overlay:
+      patch_sources:
+        BESS:
+          current_limit_pu: 2.0
+          overload_trip: {points: [[1.1, 600], [2.0, 3.0]]}
+
+  - id: type-b-mcbs
+    title: "Type B MCBs on the final circuits"
+    kind: devices
+    description: >
+      Changes the rack circuit F_RA1 and the socket circuit F_SB1 from Type C to Type B
+      (magnetic band 3 to 5 In instead of 5 to 10 In).
+    note: "Cheap; included to test whether it addresses the counterexamples that occur here."
+    overlay:
+      patch_devices:
+        F_RA1: {curve: B}
+        F_SB1: {curve: B}

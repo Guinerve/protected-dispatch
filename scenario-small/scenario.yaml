@@ -1,0 +1,15 @@
+# Small, fast variant of the main scenario for tests and quick checks (under about 30 s).
+# Same drawing, overlay, board and site; a 30 h horizon that contains the first silent window;
+# two candidate fixes; no lambda sweep and no current-limit sweep.
+name: expeditionary-compute-site-small
+drawing: ../scenario/site_sld.dxf
+overlay: ../scenario/overlay.yaml
+site: ../scenario/site.yaml
+board: {file: ../scenario/board_msb_a.yaml, bus: MSB_A}
+fixes: ../scenario/fixes.yaml
+fix_ids: [island-group, low-set-one-group]
+night_source: PV
+policy: strict
+silent_policy: breach
+horizon_h: 30
+time_limit_s: 30
