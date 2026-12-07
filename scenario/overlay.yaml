@@ -1,0 +1,66 @@
+# Overlay merged into boardcheck's Faultline export of site_sld.dxf.
+# It adds what the drawing export cannot carry (see docs/pipeline.md, "Export gaps").
+# Every value is synthetic and illustrative. It is not a real site, product or design.
+name: expeditionary-compute-site
+description: >
+  Synthetic expeditionary compute site, about 1 MW of load: three 1000 kVA 11 kV diesel
+  sets, a 1500 kVA / 6 MWh grid-forming BESS and a 1000 kVA PV plant on 11 kV switchgear,
+  two 1000 kVA 11/0.415 kV transformers and two LV main switchboards. Drawn in
+  site_sld.dxf, read by boardcheck, completed by this overlay. Not a real site or design.
+
+study:
+  c_max: 1.10
+  c_min: 0.95
+  cable_r_factor_min: 1.24
+  selectivity_margin_s: 0.05
+  survival_margin_s: 0.05
+  max_clearing_time_s: 5.0
+
+patch_buses:
+  BESS_LV: {has_load: false}
+  PV_LV: {has_load: false}
+
+add_sources:
+  - kind: inverter
+    id: BESS
+    bus: BESS_LV
+    description: grid-forming BESS power conversion system (synthetic)
+    control: grid_forming
+    sn_kva: 1500
+    current_limit_pu: 1.2
+    virtual_impedance_pu: [0.0, 0.15]
+    negative_sequence: {policy: ieee2800, gain: 2.0}
+    overload_trip:
+      points: [[1.1, 600], [1.2, 2.0]]
+  - kind: inverter
+    id: PV
+    bus: PV_LV
+    description: grid-following PV inverters (synthetic)
+    control: grid_following
+    sn_kva: 1000
+    current_limit_pu: 1.1
+    k_factor: 2.0
+    p_pre_pu: 0.0
+    negative_sequence: {policy: suppressed}
+
+# Operating modes. The ids are the hushgrid mode ids in site.yaml and must match exactly.
+# Sets start in a fixed order (G1, then G2, then G3), so three set counts are enough.
+# PV is in service in every mode; the pipeline also checks every mode with PV out of service
+# (a fault can happen at night), and a mode is verified only if both pass.
+modes:
+  - {id: G1, sources: [G1, PV], setting_group: normal, description: "one set, BESS offline"}
+  - {id: G1+G2, sources: [G1, G2, PV], setting_group: normal}
+  - {id: G1+G2+G3, sources: [G1, G2, G3, PV], setting_group: normal}
+  - {id: G1+BESS, sources: [G1, BESS, PV], setting_group: normal}
+  - {id: G1+G2+BESS, sources: [G1, G2, BESS, PV], setting_group: normal}
+  - {id: G1+G2+G3+BESS, sources: [G1, G2, G3, BESS, PV], setting_group: normal}
+  - {id: BESS, sources: [BESS, PV], setting_group: normal,
+     description: "battery-only silent mode, an inverter-only island"}
+
+assumptions:
+  - "Synthetic site. Scale (1 to 3 MW class), MV/LV switchgear, BESS, PV and diesel sets follow the public job posting cited in the design report; no value comes from any real site or company design."
+  - "Assumed BESS: 1500 kVA grid-forming PCS, current limit 1.2 pu, overload trip after 2.0 s at 1.2 pu and 600 s at 1.1 pu, ieee2800 negative-sequence policy with gain 2. These are generic values inside the 1.1 to 2 pu range in the design report; they are not a product's data."
+  - "Assumed PV: 1000 kVA grid-following, limit 1.1 pu, reactive gain k = 2, no active current during the fault, no negative-sequence current."
+  - "Assumed gensets (from drawing attributes): 1000 kVA, X''d 0.16 pu, X/R 15, neutral earthed. Subtransient model only; no AC decrement and no AVR field forcing."
+  - "MV protection (generator breakers, MV feeder relays) is not modelled, and MV faults are not studied. In the battery-only mode the 11 kV system has no earthed neutral (all transformers are delta on the MV side); a real design needs an earthing transformer."
+  - "Setting groups are system-wide (Faultline v0.2). The base design has one group, 'normal'."
