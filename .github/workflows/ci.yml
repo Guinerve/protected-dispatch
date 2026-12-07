@@ -1,0 +1,34 @@
+name: CI
+# This repository depends on three sibling repositories through uv path sources
+# (../faultline, ../hushgrid, ../boardcheck). CI checks all four out side by side.
+# Until the sibling repositories are public under the same owner, this workflow cannot
+# fetch them and will fail; run the checks locally instead (see README, "Development").
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: protected-dispatch
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/faultline
+          path: faultline
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/hushgrid
+          path: hushgrid
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/boardcheck
+          path: boardcheck
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+        working-directory: protected-dispatch
+      - run: uv run ruff check .
+        working-directory: protected-dispatch
+      - run: uv run pytest -q
+        working-directory: protected-dispatch
