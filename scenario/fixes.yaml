@@ -58,3 +58,23 @@ fixes:
       patch_devices:
         F_RA1: {curve: B}
         F_SB1: {curve: B}
+
+  - id: pcs-2pu-mid-set
+    title: "2 pu PCS plus moderate short-time pickups"
+    kind: hardware and settings
+    description: >
+      Combines the 2 pu for 3 s PCS with moderate pickups in the only setting group: Q_A and
+      Q_B to 2 x Ir (2500 A), Q_A1 to 4 x Ir. Less aggressive than 1.5 x Ir on the incomers.
+    note: >-
+      Hardware cost, plus the same load-pickup and inrush check as the low-set fix at a higher
+      margin. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS
+      limit of at least 1.5 pu.
+    overlay:
+      patch_sources:
+        BESS:
+          current_limit_pu: 2.0
+          overload_trip: {points: [[1.1, 600], [2.0, 3.0]]}
+      patch_settings:
+        Q_A: {normal: {isd_x: 2.0}}
+        Q_B: {normal: {isd_x: 2.0}}
+        Q_A1: {normal: {isd_x: 4.0}}

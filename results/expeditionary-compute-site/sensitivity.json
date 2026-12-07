@@ -1,0 +1,512 @@
+[
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.05,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 35,
+    "bess_rules": {
+      "source-overload race": 29,
+      "uncleared or slow fault": 6
+    },
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (127 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.05,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": false,
+    "bess_failures": 10,
+    "bess_rules": {
+      "source-overload race": 10
+    },
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (127 s); the healthy part of the system loses supply",
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.05,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.15,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 35,
+    "bess_rules": {
+      "source-overload race": 29,
+      "uncleared or slow fault": 6
+    },
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.15,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": false,
+    "bess_failures": 10,
+    "bess_rules": {
+      "source-overload race": 10
+    },
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply",
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.15,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.25,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 34,
+    "bess_rules": {
+      "source-overload race": 28,
+      "uncleared or slow fault": 6
+    },
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (99.1 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.25,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": false,
+    "bess_failures": 8,
+    "bess_rules": {
+      "source-overload race": 8
+    },
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (129 s); the healthy part of the system loses supply",
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.2,
+    "virtual_x_pu": 0.25,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 2504,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.05,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 30,
+    "bess_rules": {
+      "source-overload race": 24,
+      "uncleared or slow fault": 6
+    },
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": "BESS carries 1883 A and shuts down after 2 s, before Q_B isolates the fault (80.9 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.05,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.05,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.15,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 30,
+    "bess_rules": {
+      "source-overload race": 24,
+      "uncleared or slow fault": 6
+    },
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": "BESS carries 1883 A and shuts down after 2 s, before Q_B isolates the fault (71.5 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.15,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.15,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.25,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 26,
+    "bess_rules": {
+      "source-overload race": 22,
+      "uncleared or slow fault": 4
+    },
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": "BESS carries 1883 A and shuts down after 2 s, before Q_B isolates the fault (66.3 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.25,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 1.5,
+    "virtual_x_pu": 0.25,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 3130,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.05,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 14,
+    "bess_rules": {
+      "source-overload race": 12,
+      "uncleared or slow fault": 2
+    },
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": "BESS carries 2510 A and shuts down after 2 s, before Q_B isolates the fault (45.5 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.05,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.05,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.15,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 16,
+    "bess_rules": {
+      "source-overload race": 12,
+      "uncleared or slow fault": 4
+    },
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": "BESS carries 2103 A and shuts down after 10.8 s, before Q_B isolates the fault (52.2 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.15,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.15,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.25,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 20,
+    "bess_rules": {
+      "source-overload race": 14,
+      "uncleared or slow fault": 6
+    },
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": "BESS carries 2263 A and shuts down after 5.39 s, before Q_B isolates the fault (47.5 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.25,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 2.0,
+    "virtual_x_pu": 0.25,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 4174,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.05,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 12,
+    "bess_rules": {
+      "source-overload race": 8,
+      "uncleared or slow fault": 4
+    },
+    "bess_min_3ph_msb_a": 6260,
+    "bess_first_failure": "BESS carries 2899 A and shuts down after 8.83 s, before Q_B isolates the fault (34.1 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.05,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 6260,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.05,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 6260,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.15,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 10,
+    "bess_rules": {
+      "source-overload race": 6,
+      "uncleared or slow fault": 4
+    },
+    "bess_min_3ph_msb_a": 6260,
+    "bess_first_failure": "BESS carries 2526 A and shuts down after 19.4 s, before Q_B isolates the fault (41.1 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.15,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 6260,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.15,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 6260,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.25,
+    "settings": "base",
+    "incomer_isd_x": 4.0,
+    "feeder_q_a1_isd_x": 5.0,
+    "bess_verified": false,
+    "bess_failures": 16,
+    "bess_rules": {
+      "source-overload race": 8,
+      "uncleared or slow fault": 8
+    },
+    "bess_min_3ph_msb_a": 5163,
+    "bess_first_failure": "BESS carries 2263 A and shuts down after 36.2 s, before Q_B isolates the fault (47.5 s); the healthy part of the system loses supply",
+    "g1_verified": false
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.25,
+    "settings": "mid",
+    "incomer_isd_x": 2.0,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 5163,
+    "bess_first_failure": null,
+    "g1_verified": true
+  },
+  {
+    "limit_pu": 3.0,
+    "virtual_x_pu": 0.25,
+    "settings": "low-set fix",
+    "incomer_isd_x": 1.5,
+    "feeder_q_a1_isd_x": 4.0,
+    "bess_verified": true,
+    "bess_failures": 0,
+    "bess_rules": {},
+    "bess_min_3ph_msb_a": 5163,
+    "bess_first_failure": null,
+    "g1_verified": true
+  }
+]

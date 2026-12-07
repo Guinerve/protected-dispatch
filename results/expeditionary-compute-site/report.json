@@ -1,0 +1,5350 @@
+{
+  "protected_dispatch_version": "0.1.0",
+  "scenario": "expeditionary-compute-site",
+  "policy": "strict",
+  "silent_policy": "breach",
+  "network": {
+    "exported_from": "scenario/site_sld.dxf",
+    "gaps_filled_by_overlay": [
+      "inverter sources BESS, PV (boardcheck has no inverter block; the drawing shows them as SLD_INV, which boardcheck ignores)",
+      "7 operating modes (the export has one mode, normal, with every drawn source in service)",
+      "bus flags on BESS_LV, PV_LV (has_load: false for inverter terminals the export cannot recognise as source buses)",
+      "study parameters (margins, voltage factors, clearing-time limit)"
+    ],
+    "boardcheck_warnings": [],
+    "drawn_inverters": [
+      "BESS",
+      "PV"
+    ]
+  },
+  "board": {
+    "board": "MSB_A",
+    "bus": "MSB_A",
+    "board_file": "scenario/board_msb_a.yaml",
+    "dv_status": "pass",
+    "dv_route": "Verification by calculation, assembly not over 1600 A (AS/NZS 61439.1:2026 / IEC 61439-1:2020 cl. 10.10.4.3) using the IEC TR 60890 method",
+    "dv_record": {
+      "board_id": "MSB_A",
+      "description": "Synthetic 1250 A LV main switchboard for compute hall A: an incomer section with a 1600 A frame ACB, a feeder section with two MCCBs (compute row 1 and cooling plant), and a cable zone. Containerised, naturally ventilated.\n",
+      "generated": "2026-12-07",
+      "tool": "boardcheck 0.1.0",
+      "status": "pass",
+      "route": "Verification by calculation, assembly not over 1600 A (AS/NZS 61439.1:2026 / IEC 61439-1:2020 cl. 10.10.4.3) using the IEC TR 60890 method",
+      "route_reason": "TR 60890 calculation route (default when 10.10.4.2 does not apply)",
+      "assembly_current_a": 1250.0,
+      "ambient_c": 35.0,
+      "gate": [
+        {
+          "id": "no_forced_ventilation",
+          "status": "pass",
+          "condition": "The calculation route covers enclosures without forced ventilation.",
+          "detail": "no forced ventilation",
+          "citation": "IEC TR 60890 scope (per iTeh preview and secondary summaries); ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "max_1600_a",
+          "status": "pass",
+          "condition": "Calculation is limited to assemblies not over 1600 A (10.10.4.3).",
+          "detail": "assembly current 1250 A (max of InA and the sum of incoming I_nc)",
+          "citation": "ABB, 'Low Voltage Switchgear and IEC 61439' presentation (quotes cl. 10.10.4.2 methods a to c); ABB workbook 'The standard IEC 61439 in practice', 2CPC000313B0201 (2011 basis); conflicting: New India Electricals blog on IEC 61439 (secondary source)",
+          "unverified": true
+        },
+        {
+          "id": "loss_data",
+          "status": "pass",
+          "condition": "Power-loss data is available for every component and conductor, at its verification current (I_ng for outgoing circuits).",
+          "detail": "complete",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251; KEMA Labs white paper 'IEC 61439-1:2020 What's new' (RDF = I_ng / I_nc)",
+          "unverified": true
+        },
+        {
+          "id": "derating:Q_A",
+          "status": "pass",
+          "condition": "Each circuit's rated current I_nc is at most 80 % of the free-air rated current of its device.",
+          "detail": "Q_A: I_nc 1250 A / 1600 A = 78%",
+          "citation": "BEAMA guide to IEC 61439 (conditions of the 1600 A calculation route); ABB Technical Application Paper No. 11, 1SDC007110G0203, section 7.3",
+          "unverified": true
+        },
+        {
+          "id": "derating:Q_A1",
+          "status": "pass",
+          "condition": "Each circuit's rated current I_nc is at most 80 % of the free-air rated current of its device.",
+          "detail": "Q_A1: I_nc 500 A / 630 A = 79%",
+          "citation": "BEAMA guide to IEC 61439 (conditions of the 1600 A calculation route); ABB Technical Application Paper No. 11, 1SDC007110G0203, section 7.3",
+          "unverified": true
+        },
+        {
+          "id": "derating:Q_A2",
+          "status": "pass",
+          "condition": "Each circuit's rated current I_nc is at most 80 % of the free-air rated current of its device.",
+          "detail": "Q_A2: I_nc 320 A / 400 A = 80%",
+          "citation": "BEAMA guide to IEC 61439 (conditions of the 1600 A calculation route); ABB Technical Application Paper No. 11, 1SDC007110G0203, section 7.3",
+          "unverified": true
+        },
+        {
+          "id": "partitions:S1-incomer",
+          "status": "pass",
+          "condition": "No more than three horizontal partitions in each section.",
+          "detail": "S1-incomer: 0 horizontal partitions",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "vents:S1-incomer",
+          "status": "pass",
+          "condition": "With ventilation openings, the outlet area is at least 1.1 times the inlet area.",
+          "detail": "S1-incomer: outlet/inlet = 1.25",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251; ABB Technical Application Paper No. 11, 1SDC007110G0203, section 7.3",
+          "unverified": true
+        },
+        {
+          "id": "section_size:S1-incomer",
+          "status": "pass",
+          "condition": "A section wider than about 1.5 m or with Ae above about 11.5 m2 is split into fictitious sections before the calculation (mark the cut faces 'fictitious').",
+          "detail": "S1-incomer: width 0.8 m, Ae 6.02 m2",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "partitions:S2-feeders",
+          "status": "pass",
+          "condition": "No more than three horizontal partitions in each section.",
+          "detail": "S2-feeders: 1 horizontal partitions",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "partition_open:S2-feeders",
+          "status": "pass",
+          "condition": "Each horizontal partition has an open area of at least 50 % for convection.",
+          "detail": "S2-feeders: 60 % open",
+          "citation": "BEAMA guide to IEC 61439 (conditions of the 1600 A calculation route); ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "section_size:S2-feeders",
+          "status": "pass",
+          "condition": "A section wider than about 1.5 m or with Ae above about 11.5 m2 is split into fictitious sections before the calculation (mark the cut faces 'fictitious').",
+          "detail": "S2-feeders: width 0.8 m, Ae 5.38 m2",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "partitions:S3-cables",
+          "status": "pass",
+          "condition": "No more than three horizontal partitions in each section.",
+          "detail": "S3-cables: 0 horizontal partitions",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "section_size:S3-cables",
+          "status": "pass",
+          "condition": "A section wider than about 1.5 m or with Ae above about 11.5 m2 is split into fictitious sections before the calculation (mark the cut faces 'fictitious').",
+          "detail": "S3-cables: width 0.6 m, Ae 5.07 m2",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "confirm:eddy_losses_negligible",
+          "status": "pass",
+          "condition": "Conductors above 200 A and structural parts are arranged so that eddy-current losses are negligible.",
+          "detail": "confirmed",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251 (conditions list); IEC TR 60890 assumptions",
+          "unverified": true
+        },
+        {
+          "id": "confirm:even_loss_distribution",
+          "status": "pass",
+          "condition": "Power loss is spread roughly evenly in each section and nothing blocks its escape from the assembly.",
+          "detail": "confirmed",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251 (conditions list); IEC TR 60890 assumptions",
+          "unverified": true
+        },
+        {
+          "id": "confirm:air_circulation_unimpeded",
+          "status": "pass",
+          "condition": "The installed assembly is arranged so that air circulation is little impeded.",
+          "detail": "confirmed",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251 (conditions list); IEC TR 60890 assumptions",
+          "unverified": true
+        },
+        {
+          "id": "permissible_air_temp",
+          "status": "pass",
+          "condition": "Each device has a permissible surrounding air temperature at its loading, from the device maker's derating data.",
+          "detail": "complete",
+          "citation": "ABB Technical Application Paper No. 11, 1SDC007110G0203, section 7.3; ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251 (worked example)",
+          "unverified": true
+        },
+        {
+          "id": "factor_range:S1-incomer",
+          "status": "pass",
+          "condition": "All inputs lie inside the published factor tables.",
+          "detail": "S1-incomer: in range",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "factor_range:S2-feeders",
+          "status": "pass",
+          "condition": "All inputs lie inside the published factor tables.",
+          "detail": "S2-feeders: in range",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        },
+        {
+          "id": "factor_range:S3-cables",
+          "status": "pass",
+          "condition": "All inputs lie inside the published factor tables.",
+          "detail": "S3-cables: in range",
+          "citation": "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251",
+          "unverified": true
+        }
+      ],
+      "loads": [
+        {
+          "item": "Q_A",
+          "kind": "incoming circuit",
+          "compartment": "S1-incomer",
+          "current_a": 656.0,
+          "loss_w": 50.43,
+          "basis": "sum of outgoing I_ng; Pn 300 W at 1600 A scaled by (I/In)^2",
+          "inc_a": 1250.0,
+          "ing_a": null,
+          "rdf": null,
+          "derating_ratio": 0.78125
+        },
+        {
+          "item": "Q_A1",
+          "kind": "outgoing circuit",
+          "compartment": "S2-feeders",
+          "current_a": 400.0,
+          "loss_w": 36.281179,
+          "basis": "I_ng = board RDF x I_nc; Pn 90 W at 630 A scaled by (I/In)^2",
+          "inc_a": 500.0,
+          "ing_a": null,
+          "rdf": 0.8,
+          "derating_ratio": 0.793651
+        },
+        {
+          "item": "Q_A2",
+          "kind": "outgoing circuit",
+          "compartment": "S2-feeders",
+          "current_a": 256.0,
+          "loss_w": 24.576,
+          "basis": "I_ng = board RDF x I_nc; Pn 60 W at 400 A scaled by (I/In)^2",
+          "inc_a": 320.0,
+          "ing_a": null,
+          "rdf": 0.8,
+          "derating_ratio": 0.8
+        },
+        {
+          "item": "main-bus-S1",
+          "kind": "conductor",
+          "compartment": "S1-incomer",
+          "current_a": 1000.0,
+          "loss_w": 34.038362,
+          "basis": "I^2 R, copper 2x80x10 mm, 0.8 m, 1000 A, 70 degC, ac factor 1.1 (IEC 60028 annealed copper (1/58 ohm mm2/m), widely published)",
+          "inc_a": null,
+          "ing_a": null,
+          "rdf": null,
+          "derating_ratio": null
+        },
+        {
+          "item": "main-bus-S2",
+          "kind": "conductor",
+          "compartment": "S2-feeders",
+          "current_a": 660.0,
+          "loss_w": 29.654221,
+          "basis": "I^2 R, copper 1x80x10 mm, 0.8 m, 660 A, 70 degC, ac factor 1.1 (IEC 60028 annealed copper (1/58 ohm mm2/m), widely published)",
+          "inc_a": null,
+          "ing_a": null,
+          "rdf": null,
+          "derating_ratio": null
+        },
+        {
+          "item": "dropper-S2",
+          "kind": "conductor",
+          "compartment": "S2-feeders",
+          "current_a": 660.0,
+          "loss_w": 90.580166,
+          "basis": "I^2 R, copper 1x50x10 mm, 1.6 m, 660 A, 70 degC, ac factor 1.05 (IEC 60028 annealed copper (1/58 ohm mm2/m), widely published)",
+          "inc_a": null,
+          "ing_a": null,
+          "rdf": null,
+          "derating_ratio": null
+        },
+        {
+          "item": "incomer-links",
+          "kind": "conductor",
+          "compartment": "S1-incomer",
+          "current_a": null,
+          "loss_w": 35.0,
+          "basis": "loss given by the user",
+          "inc_a": null,
+          "ing_a": null,
+          "rdf": null,
+          "derating_ratio": null
+        },
+        {
+          "item": "meter-and-control",
+          "kind": "other",
+          "compartment": "S1-incomer",
+          "current_a": null,
+          "loss_w": 25.0,
+          "basis": "given",
+          "inc_a": null,
+          "ing_a": null,
+          "rdf": null,
+          "derating_ratio": null
+        }
+      ],
+      "compartments": [
+        {
+          "id": "S1-incomer",
+          "power_w": 144.468362,
+          "ae_m2": 6.016,
+          "factors": {
+            "k": 0.134872,
+            "d": 1.0,
+            "x": 0.715,
+            "c": 1.74864,
+            "f": 3.983002,
+            "vented": true,
+            "small_enclosure": false,
+            "installation_type": 2
+          },
+          "dt_half_k": 4.722362,
+          "dt_top_k": 8.257713,
+          "t_half_c": 39.722362,
+          "t_top_c": 43.257713,
+          "components": [
+            {
+              "circuit": "Q_A",
+              "height_fraction": 0.4,
+              "height_assumed": false,
+              "air_temp_c": 39.722362,
+              "max_air_temp_c": 60.0,
+              "margin_k": 20.277638,
+              "status": "pass"
+            }
+          ],
+          "tables": [
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 4",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 9",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 10",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Tables 5 and 6",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, procedure diagram p. 247"
+          ]
+        },
+        {
+          "id": "S2-feeders",
+          "power_w": 181.091566,
+          "ae_m2": 5.376,
+          "factors": {
+            "k": 0.15248,
+            "d": 1.05,
+            "x": 0.804,
+            "c": 1.33915,
+            "f": 3.983002,
+            "vented": false,
+            "small_enclosure": false,
+            "installation_type": 3
+          },
+          "dt_half_k": 10.465316,
+          "dt_top_k": 14.014629,
+          "t_half_c": 45.465316,
+          "t_top_c": 49.014629,
+          "components": [
+            {
+              "circuit": "Q_A1",
+              "height_fraction": 0.75,
+              "height_assumed": false,
+              "air_temp_c": 47.239973,
+              "max_air_temp_c": 55.0,
+              "margin_k": 7.760027,
+              "status": "pass"
+            },
+            {
+              "circuit": "Q_A2",
+              "height_fraction": 0.35,
+              "height_assumed": false,
+              "air_temp_c": 45.465316,
+              "max_air_temp_c": 55.0,
+              "margin_k": 9.534684,
+              "status": "pass"
+            }
+          ],
+          "tables": [
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 4",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 7",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 8",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Tables 5 and 6",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, procedure diagram p. 247"
+          ]
+        },
+        {
+          "id": "S3-cables",
+          "power_w": 0,
+          "ae_m2": 5.072,
+          "factors": {
+            "k": 0.15856,
+            "d": 1.0,
+            "x": 0.804,
+            "c": 1.407427,
+            "f": 5.310669,
+            "vented": false,
+            "small_enclosure": false,
+            "installation_type": 2
+          },
+          "dt_half_k": 0.0,
+          "dt_top_k": 0.0,
+          "t_half_c": 35.0,
+          "t_top_c": 35.0,
+          "components": [],
+          "tables": [
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 4",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 7",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 8",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Tables 5 and 6",
+            "ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, procedure diagram p. 247"
+          ]
+        }
+      ],
+      "power_balance": null,
+      "evidence": [
+        "Q_A: synthetic illustrative value; use the maker's loss and derating tables",
+        "Q_A1: synthetic illustrative value",
+        "Q_A2: synthetic illustrative value",
+        "main-bus-S1: geometry of the synthetic design; ac_factor 1.1 is an assumption",
+        "main-bus-S2: geometry of the synthetic design",
+        "dropper-S2: geometry of the synthetic design",
+        "incomer-links: synthetic allowance for connections and terminals",
+        "meter-and-control: synthetic allowance for a power meter, CTs, protection relay I/O and control wiring"
+      ],
+      "notes": [
+        "Sources disagree about calculation above 1600 A. ABB's 2011-edition workbook says verification above 1600 A must be by test. A secondary source (New India Electricals) says IEC 61439-2:2020 allows comparison with a reference design combined with calculation above 1600 A. boardcheck refuses a calculated result above 1600 A. Check AS/NZS 61439.2:2026 before you change this."
+      ],
+      "unverified": [
+        "surface factor b: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 4 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "factor d: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Tables 5 and 6 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "exponent x: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, procedure diagram p. 247 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "k, no vents, Ae > 1.25 m2: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 7 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "c, no vents, Ae > 1.25 m2: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 8 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "k, with vents, Ae > 1.25 m2: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 9 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "c, with vents, Ae > 1.25 m2: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 10 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "k, no vents, Ae <= 1.25 m2: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 11 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "c, no vents, Ae <= 1.25 m2: ABB SACE, Electrical installation handbook, 6th ed. (2010), 1SDC010002D0206, Annex B, pp. 247-251, Table 12 (unverified, check against the purchased standard (IEC TR 60890:2022))",
+        "Air temperature profile between mid-height and top, and the use of the mid-height value below mid-height (boardcheck interpretation)",
+        "All gate conditions: paraphrased from public guides, not from the standard text",
+        "Clause numbers 10.10.2, 10.10.3, 10.10.4.2, 10.10.4.3: from ABB and Siemens guides"
+      ],
+      "disclaimer": "This is a draft record produced by software. It is not a signed design verification. The verifying engineer stays responsible for the verification. Rules are paraphrased and must be checked against the purchased standards (AS/NZS 61439.1:2026, AS/NZS 61439.2:2026, IEC TR 60890:2022). Factor tables come from a public manufacturer guide and are unverified against the standard."
+    },
+    "rules": [
+      {
+        "id": "ASNZS3000-2.5.5",
+        "outcome": "needs_evidence",
+        "reason": "Form 3b is a candidate; confirm the separation design against the clause"
+      },
+      {
+        "id": "FORM",
+        "outcome": "pass",
+        "reason": "Form 3b meets Form 3b"
+      },
+      {
+        "id": "IP",
+        "outcome": "pass",
+        "reason": "IP54 covers IP54; evidence: synthetic: assembly IP assessment reference to be added"
+      },
+      {
+        "id": "ZD",
+        "outcome": "needs_evidence",
+        "reason": "the specification has not been checked for a ZD requirement"
+      },
+      {
+        "id": "SC-BASIS",
+        "outcome": "pass",
+        "reason": "basis 'reference_design' and ratings cover the specification"
+      },
+      {
+        "id": "SC-REF",
+        "outcome": "pass",
+        "reason": "every checklist item answered yes against REF-B (synthetic)"
+      },
+      {
+        "id": "SC-EXEMPT",
+        "outcome": "not_applicable",
+        "reason": "no exemption data given"
+      }
+    ],
+    "rule_counts": {
+      "needs_evidence": 2,
+      "pass": 4,
+      "not_applicable": 1
+    },
+    "cross_checks": [
+      {
+        "id": "frame:Q_A",
+        "status": "pass",
+        "detail": "board file 1600.0 A, drawing IN_A 1600.0 A"
+      },
+      {
+        "id": "frame:Q_A1",
+        "status": "pass",
+        "detail": "board file 630.0 A, drawing IN_A 630.0 A"
+      },
+      {
+        "id": "frame:Q_A2",
+        "status": "pass",
+        "detail": "board file 400.0 A, drawing IN_A 400.0 A"
+      },
+      {
+        "id": "icw_vs_faultline",
+        "status": "pass",
+        "detail": "largest prospective fault at MSB_A: 17.44 kA (LG, mode G1+G2+G3+BESS, max case) vs Icw 25 kA"
+      }
+    ],
+    "buses_fed": [
+      "MSB_A",
+      "DB_A1",
+      "RACK_A1",
+      "DB_A2"
+    ],
+    "protection_by_mode": [
+      {
+        "mode": "G1",
+        "verified_strict": false,
+        "failures_at_board": 1,
+        "rules": [
+          "sensitivity"
+        ],
+        "buses": [
+          "MSB_A"
+        ]
+      },
+      {
+        "mode": "G1+G2",
+        "verified_strict": true,
+        "failures_at_board": 0,
+        "rules": [],
+        "buses": []
+      },
+      {
+        "mode": "G1+G2+G3",
+        "verified_strict": true,
+        "failures_at_board": 0,
+        "rules": [],
+        "buses": []
+      },
+      {
+        "mode": "G1+BESS",
+        "verified_strict": true,
+        "failures_at_board": 0,
+        "rules": [],
+        "buses": []
+      },
+      {
+        "mode": "G1+G2+BESS",
+        "verified_strict": true,
+        "failures_at_board": 0,
+        "rules": [],
+        "buses": []
+      },
+      {
+        "mode": "G1+G2+G3+BESS",
+        "verified_strict": true,
+        "failures_at_board": 0,
+        "rules": [],
+        "buses": []
+      },
+      {
+        "mode": "BESS",
+        "verified_strict": false,
+        "failures_at_board": 20,
+        "rules": [
+          "sensitivity",
+          "source_survival"
+        ],
+        "buses": [
+          "DB_A1",
+          "MSB_A"
+        ]
+      }
+    ],
+    "max_fault_ka": 17.439923
+  },
+  "protection": {
+    "variants": {
+      "all sources": {
+        "faults_solved": 294,
+        "rule_checks": 1159,
+        "counterexamples": 19
+      },
+      "PV offline": {
+        "faults_solved": 294,
+        "rule_checks": 1015,
+        "counterexamples": 18
+      }
+    },
+    "verified_strict": [
+      "G1+G2",
+      "G1+G2+G3",
+      "G1+BESS",
+      "G1+G2+BESS",
+      "G1+G2+G3+BESS"
+    ],
+    "verified_intended": [
+      "G1+G2",
+      "G1+G2+G3",
+      "G1+BESS",
+      "G1+G2+BESS",
+      "G1+G2+G3+BESS"
+    ],
+    "modes": [
+      {
+        "id": "G1",
+        "sources": [
+          "G1",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": false,
+        "verified_intended": false,
+        "passes": {
+          "all sources": true,
+          "PV offline": false
+        },
+        "passes_all_groups": {
+          "all sources": true,
+          "PV offline": false
+        },
+        "design_failures": {
+          "all sources": 0,
+          "PV offline": 2
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {
+          "uncleared or slow fault": 2
+        },
+        "witnesses": [
+          {
+            "variant": "PV offline",
+            "rule": "sensitivity",
+            "label": "uncleared or slow fault",
+            "severity": "uncleared",
+            "case": "min",
+            "bus": "MSB_B",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 5199,
+            "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_B at 30 s)"
+          },
+          {
+            "variant": "PV offline",
+            "rule": "sensitivity",
+            "label": "uncleared or slow fault",
+            "severity": "uncleared",
+            "case": "min",
+            "bus": "MSB_A",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 5199,
+            "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_A at 30 s)"
+          }
+        ],
+        "min_fault_a": {
+          "MSB_A": 6004,
+          "DB_A1": 5520,
+          "RACK_A1": 3764,
+          "DB_A2": 4565,
+          "MSB_B": 6004,
+          "DB_B1": 3915,
+          "SKT_B1": 1186
+        }
+      },
+      {
+        "id": "G1+G2",
+        "sources": [
+          "G1",
+          "G2",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": true,
+        "verified_intended": true,
+        "passes": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "passes_all_groups": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "design_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {},
+        "witnesses": [],
+        "min_fault_a": {
+          "MSB_A": 9440,
+          "DB_A1": 8261,
+          "RACK_A1": 4469,
+          "DB_A2": 6161,
+          "MSB_B": 9440,
+          "DB_B1": 4881,
+          "SKT_B1": 1212
+        }
+      },
+      {
+        "id": "G1+G2+G3",
+        "sources": [
+          "G1",
+          "G2",
+          "G3",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": true,
+        "verified_intended": true,
+        "passes": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "passes_all_groups": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "design_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {},
+        "witnesses": [],
+        "min_fault_a": {
+          "MSB_A": 11664,
+          "DB_A1": 9885,
+          "RACK_A1": 4720,
+          "DB_A2": 6939,
+          "MSB_B": 11664,
+          "DB_B1": 5281,
+          "SKT_B1": 1220
+        }
+      },
+      {
+        "id": "G1+BESS",
+        "sources": [
+          "G1",
+          "BESS",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": true,
+        "verified_intended": true,
+        "passes": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "passes_all_groups": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "design_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {},
+        "witnesses": [],
+        "min_fault_a": {
+          "MSB_A": 7828,
+          "DB_A1": 7191,
+          "RACK_A1": 4561,
+          "DB_A2": 5882,
+          "MSB_B": 7828,
+          "DB_B1": 4920,
+          "SKT_B1": 1216
+        }
+      },
+      {
+        "id": "G1+G2+BESS",
+        "sources": [
+          "G1",
+          "G2",
+          "BESS",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": true,
+        "verified_intended": true,
+        "passes": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "passes_all_groups": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "design_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {},
+        "witnesses": [],
+        "min_fault_a": {
+          "MSB_A": 10874,
+          "DB_A1": 9504,
+          "RACK_A1": 4767,
+          "DB_A2": 7014,
+          "MSB_B": 10874,
+          "DB_B1": 5353,
+          "SKT_B1": 1222
+        }
+      },
+      {
+        "id": "G1+G2+G3+BESS",
+        "sources": [
+          "G1",
+          "G2",
+          "G3",
+          "BESS",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": true,
+        "verified_intended": true,
+        "passes": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "passes_all_groups": {
+          "all sources": true,
+          "PV offline": true
+        },
+        "design_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {},
+        "witnesses": [],
+        "min_fault_a": {
+          "MSB_A": 12845,
+          "DB_A1": 10871,
+          "RACK_A1": 4872,
+          "DB_A2": 7485,
+          "MSB_B": 12845,
+          "DB_B1": 5540,
+          "SKT_B1": 1224
+        }
+      },
+      {
+        "id": "BESS",
+        "sources": [
+          "BESS",
+          "PV"
+        ],
+        "intended_group": "normal",
+        "verified_strict": false,
+        "verified_intended": false,
+        "passes": {
+          "all sources": false,
+          "PV offline": false
+        },
+        "passes_all_groups": {
+          "all sources": false,
+          "PV offline": false
+        },
+        "design_failures": {
+          "all sources": 19,
+          "PV offline": 16
+        },
+        "mismatch_failures": {
+          "all sources": 0,
+          "PV offline": 0
+        },
+        "failures_by_rule": {
+          "source-overload race": 29,
+          "uncleared or slow fault": 6
+        },
+        "witnesses": [
+          {
+            "variant": "all sources",
+            "rule": "source_survival",
+            "label": "source-overload race",
+            "severity": "supply lost",
+            "case": "max",
+            "bus": "MSB_B",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2733,
+            "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+          },
+          {
+            "variant": "all sources",
+            "rule": "source_survival",
+            "label": "source-overload race",
+            "severity": "supply lost",
+            "case": "max",
+            "bus": "MSB_A",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2733,
+            "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+          },
+          {
+            "variant": "all sources",
+            "rule": "source_survival",
+            "label": "source-overload race",
+            "severity": "supply lost",
+            "case": "max",
+            "bus": "DB_A1",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2715,
+            "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+          },
+          {
+            "variant": "all sources",
+            "rule": "sensitivity",
+            "label": "uncleared or slow fault",
+            "severity": "uncleared",
+            "case": "min",
+            "bus": "MSB_B",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2929,
+            "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+          }
+        ],
+        "min_fault_a": {
+          "MSB_A": 2504,
+          "DB_A1": 2504,
+          "RACK_A1": 2504,
+          "DB_A2": 2504,
+          "MSB_B": 2504,
+          "DB_B1": 2504,
+          "SKT_B1": 1201
+        }
+      }
+    ]
+  },
+  "mapping": {
+    "G1": "G1",
+    "G1+G2": "G1+G2",
+    "G1+G2+G3": "G1+G2+G3",
+    "G1+BESS": "G1+BESS",
+    "G1+G2+BESS": "G1+G2+BESS",
+    "G1+G2+G3+BESS": "G1+G2+G3+BESS",
+    "BESS": "BESS"
+  },
+  "verified_modes": [
+    "G1+G2",
+    "G1+G2+G3",
+    "G1+BESS",
+    "G1+G2+BESS",
+    "G1+G2+G3+BESS"
+  ],
+  "allowed_modes": [
+    "G1+G2",
+    "G1+G2+G3",
+    "G1+BESS",
+    "G1+G2+BESS",
+    "G1+G2+G3+BESS"
+  ],
+  "unconstrained": {
+    "label": "unconstrained",
+    "allowed": null,
+    "silent_relaxed": false,
+    "objective": 32210.727924,
+    "solve_time_s": 5.447177,
+    "mip_gap": 0.005,
+    "metrics": {
+      "fuel_l": 18958.999774,
+      "exposure": 487.348532,
+      "silent_h": 24.0,
+      "silent_required_h": 9.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "generator_run_h": 74.0,
+      "generator_starts": 9,
+      "low_load_h": 0.0,
+      "unserved_kwh": 0.0,
+      "battery_cycles": 2.147412,
+      "renewable_fraction": 0.189218,
+      "pv_curtailed_kwh": 0.0,
+      "convoys": 0.051202
+    },
+    "mode_hours": {
+      "BESS": 24.0,
+      "G1+BESS": 70.0,
+      "G1+G2+BESS": 2.0
+    }
+  },
+  "constrained": {
+    "label": "constrained",
+    "allowed": [
+      "G1+G2",
+      "G1+G2+G3",
+      "G1+BESS",
+      "G1+G2+BESS",
+      "G1+G2+G3+BESS"
+    ],
+    "silent_relaxed": true,
+    "objective": 34220.058026,
+    "solve_time_s": 0.023905,
+    "mip_gap": 0.0,
+    "metrics": {
+      "fuel_l": 19967.117801,
+      "exposure": 1415.28125,
+      "silent_h": 0.0,
+      "silent_required_h": 9.0,
+      "silent_violation_h": 9.0,
+      "reserve_shortfall_h": 0.0,
+      "generator_run_h": 96.0,
+      "generator_starts": 1,
+      "low_load_h": 0.0,
+      "unserved_kwh": 0.0,
+      "battery_cycles": 0.02948,
+      "renewable_fraction": 0.189218,
+      "pv_curtailed_kwh": 0.0,
+      "convoys": 0.053924
+    },
+    "mode_hours": {
+      "G1+BESS": 96.0
+    }
+  },
+  "unconstrained_in_unverified_modes": {
+    "hours": 24.0,
+    "hours_in_silent_windows": 9.0,
+    "hours_outside_silent_windows": 15.0,
+    "intervals": [
+      9,
+      10,
+      11,
+      22,
+      23,
+      24,
+      25,
+      26,
+      33,
+      34,
+      35,
+      47,
+      48,
+      49,
+      52,
+      53,
+      59,
+      73,
+      74,
+      75,
+      76,
+      93,
+      94,
+      95
+    ],
+    "by_mode": {
+      "BESS": {
+        "hours": 24.0,
+        "failures_by_rule": {
+          "source-overload race": 29,
+          "uncleared or slow fault": 6
+        },
+        "witnesses": [
+          {
+            "variant": "all sources",
+            "rule": "source_survival",
+            "label": "source-overload race",
+            "severity": "supply lost",
+            "case": "max",
+            "bus": "MSB_B",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2733,
+            "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+          },
+          {
+            "variant": "all sources",
+            "rule": "source_survival",
+            "label": "source-overload race",
+            "severity": "supply lost",
+            "case": "max",
+            "bus": "MSB_A",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2733,
+            "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+          },
+          {
+            "variant": "all sources",
+            "rule": "source_survival",
+            "label": "source-overload race",
+            "severity": "supply lost",
+            "case": "max",
+            "bus": "DB_A1",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2715,
+            "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+          },
+          {
+            "variant": "all sources",
+            "rule": "sensitivity",
+            "label": "uncleared or slow fault",
+            "severity": "uncleared",
+            "case": "min",
+            "bus": "MSB_B",
+            "fault_type": "LL",
+            "groups": [
+              "normal"
+            ],
+            "mismatch": false,
+            "fault_current_a": 2929,
+            "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+          }
+        ]
+      }
+    }
+  },
+  "comparison": {
+    "fuel_l": {
+      "label": "Fuel (L)",
+      "unconstrained": 18958.999774,
+      "constrained": 19967.117801,
+      "delta": 1008.118027,
+      "delta_pct": 5.317359
+    },
+    "exposure": {
+      "label": "Exposure index (illustrative)",
+      "unconstrained": 487.348532,
+      "constrained": 1415.28125,
+      "delta": 927.932718,
+      "delta_pct": 190.404332
+    },
+    "silent_h": {
+      "label": "Silent hours (no set running)",
+      "unconstrained": 24.0,
+      "constrained": 0.0,
+      "delta": -24.0,
+      "delta_pct": -100.0
+    },
+    "silent_violation_h": {
+      "label": "Emission-control breach hours",
+      "unconstrained": 0.0,
+      "constrained": 9.0,
+      "delta": 9.0,
+      "delta_pct": null
+    },
+    "reserve_shortfall_h": {
+      "label": "Hours below the reserve requirement",
+      "unconstrained": 1.0,
+      "constrained": 0.0,
+      "delta": -1.0,
+      "delta_pct": -100.0
+    },
+    "generator_run_h": {
+      "label": "Generator run time (set-hours)",
+      "unconstrained": 74.0,
+      "constrained": 96.0,
+      "delta": 22.0,
+      "delta_pct": 29.72973
+    },
+    "generator_starts": {
+      "label": "Generator starts",
+      "unconstrained": 9.0,
+      "constrained": 1.0,
+      "delta": -8.0,
+      "delta_pct": -88.888889
+    },
+    "low_load_h": {
+      "label": "Set-hours below 30 % load",
+      "unconstrained": 0.0,
+      "constrained": 0.0,
+      "delta": 0.0,
+      "delta_pct": null
+    },
+    "unserved_kwh": {
+      "label": "Unserved energy (kWh)",
+      "unconstrained": 0.0,
+      "constrained": 0.0,
+      "delta": 0.0,
+      "delta_pct": null
+    },
+    "objective": {
+      "label": "Dispatch objective (cost units)",
+      "unconstrained": 32210.727924,
+      "constrained": 34220.058026,
+      "delta": 2009.330102,
+      "delta_pct": 6.238077
+    }
+  },
+  "remediation": [
+    {
+      "id": "island-group",
+      "title": "Setting group 'island' applied when the site enters a set-free or one-set mode",
+      "kind": "settings",
+      "description": "Adds a second setting group to the incomers Q_A and Q_B (short-time pickup 1.5 x Ir instead of 4 x Ir) and to the compute feeder Q_A1 (4 x Ir instead of 5 x Ir). The modes BESS and G1 intend the island group. Under the strict policy the old group must also be safe, because the group change can lag the mode change.\n",
+      "note": "Needs a group-change command from the site controller to every trip unit.",
+      "overlay": {
+        "add_setting_groups": {
+          "Q_A": {
+            "island": {
+              "ir_a": 1250,
+              "tr_s": 12,
+              "isd_x": 1.5,
+              "tsd_s": 0.4
+            }
+          },
+          "Q_B": {
+            "island": {
+              "ir_a": 1250,
+              "tr_s": 12,
+              "isd_x": 1.5,
+              "tsd_s": 0.4
+            }
+          },
+          "Q_A1": {
+            "island": {
+              "ir_a": 500,
+              "tr_s": 6,
+              "isd_x": 4.0,
+              "tsd_s": 0.2
+            }
+          }
+        },
+        "patch_modes": {
+          "BESS": {
+            "setting_group": "island"
+          },
+          "G1": {
+            "setting_group": "island"
+          }
+        }
+      },
+      "protection": {
+        "variants": {
+          "all sources": {
+            "faults_solved": 294,
+            "rule_checks": 2318,
+            "counterexamples": 19
+          },
+          "PV offline": {
+            "faults_solved": 294,
+            "rule_checks": 2030,
+            "counterexamples": 18
+          }
+        },
+        "verified_strict": [
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS"
+        ],
+        "verified_intended": [
+          "G1",
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS",
+          "BESS"
+        ],
+        "modes": [
+          {
+            "id": "G1",
+            "sources": [
+              "G1",
+              "PV"
+            ],
+            "intended_group": "island",
+            "verified_strict": false,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": false
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 2
+            },
+            "failures_by_rule": {
+              "uncleared or slow fault (group mismatch)": 2
+            },
+            "witnesses": [
+              {
+                "variant": "PV offline",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": true,
+                "fault_current_a": 5199,
+                "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_B at 30 s)"
+              },
+              {
+                "variant": "PV offline",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": true,
+                "fault_current_a": 5199,
+                "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_A at 30 s)"
+              }
+            ],
+            "min_fault_a": {
+              "MSB_A": 6004,
+              "DB_A1": 5520,
+              "RACK_A1": 3764,
+              "DB_A2": 4565,
+              "MSB_B": 6004,
+              "DB_B1": 3915,
+              "SKT_B1": 1186
+            }
+          },
+          {
+            "id": "G1+G2",
+            "sources": [
+              "G1",
+              "G2",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9440,
+              "DB_A1": 8261,
+              "RACK_A1": 4469,
+              "DB_A2": 6161,
+              "MSB_B": 9440,
+              "DB_B1": 4881,
+              "SKT_B1": 1212
+            }
+          },
+          {
+            "id": "G1+G2+G3",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11664,
+              "DB_A1": 9885,
+              "RACK_A1": 4720,
+              "DB_A2": 6939,
+              "MSB_B": 11664,
+              "DB_B1": 5281,
+              "SKT_B1": 1220
+            }
+          },
+          {
+            "id": "G1+BESS",
+            "sources": [
+              "G1",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 7828,
+              "DB_A1": 7191,
+              "RACK_A1": 4561,
+              "DB_A2": 5882,
+              "MSB_B": 7828,
+              "DB_B1": 4920,
+              "SKT_B1": 1216
+            }
+          },
+          {
+            "id": "G1+G2+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 10874,
+              "DB_A1": 9504,
+              "RACK_A1": 4767,
+              "DB_A2": 7014,
+              "MSB_B": 10874,
+              "DB_B1": 5353,
+              "SKT_B1": 1222
+            }
+          },
+          {
+            "id": "G1+G2+G3+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 12845,
+              "DB_A1": 10871,
+              "RACK_A1": 4872,
+              "DB_A2": 7485,
+              "MSB_B": 12845,
+              "DB_B1": 5540,
+              "SKT_B1": 1224
+            }
+          },
+          {
+            "id": "BESS",
+            "sources": [
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "island",
+            "verified_strict": false,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": false,
+              "PV offline": false
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 19,
+              "PV offline": 16
+            },
+            "failures_by_rule": {
+              "source-overload race (group mismatch)": 29,
+              "uncleared or slow fault (group mismatch)": 6
+            },
+            "witnesses": [
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": true,
+                "fault_current_a": 2733,
+                "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": true,
+                "fault_current_a": 2733,
+                "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "DB_A1",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": true,
+                "fault_current_a": 2715,
+                "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": true,
+                "fault_current_a": 2929,
+                "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+              }
+            ],
+            "min_fault_a": {
+              "MSB_A": 2504,
+              "DB_A1": 2504,
+              "RACK_A1": 2504,
+              "DB_A2": 2504,
+              "MSB_B": 2504,
+              "DB_B1": 2504,
+              "SKT_B1": 1201
+            }
+          }
+        ]
+      },
+      "by_policy": {
+        "strict": {
+          "verified": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "allowed": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "run": {
+            "label": "constrained",
+            "allowed": [
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS"
+            ],
+            "silent_relaxed": true,
+            "objective": 34220.058026,
+            "solve_time_s": 0.023905,
+            "mip_gap": 0.0,
+            "metrics": {
+              "fuel_l": 19967.117801,
+              "exposure": 1415.28125,
+              "silent_h": 0.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 9.0,
+              "reserve_shortfall_h": 0.0,
+              "generator_run_h": 96.0,
+              "generator_starts": 1,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 0.02948,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.053924
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 19967.117801,
+              "delta": 1008.118027,
+              "delta_pct": 5.317359
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 1415.28125,
+              "delta": 927.932718,
+              "delta_pct": 190.404332
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 0.0,
+              "delta": -24.0,
+              "delta_pct": -100.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 9.0,
+              "delta": 9.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 0.0,
+              "delta": -1.0,
+              "delta_pct": -100.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 96.0,
+              "delta": 22.0,
+              "delta_pct": 29.72973
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 1.0,
+              "delta": -8.0,
+              "delta_pct": -88.888889
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 34220.058026,
+              "delta": 2009.330102,
+              "delta_pct": 6.238077
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 24.0,
+            "hours_in_silent_windows": 9.0,
+            "hours_outside_silent_windows": 15.0,
+            "intervals": [
+              9,
+              10,
+              11,
+              22,
+              23,
+              24,
+              25,
+              26,
+              33,
+              34,
+              35,
+              47,
+              48,
+              49,
+              52,
+              53,
+              59,
+              73,
+              74,
+              75,
+              76,
+              93,
+              94,
+              95
+            ],
+            "by_mode": {
+              "BESS": {
+                "hours": 24.0,
+                "failures_by_rule": {
+                  "source-overload race (group mismatch)": 29,
+                  "uncleared or slow fault (group mismatch)": 6
+                },
+                "witnesses": [
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": true,
+                    "fault_current_a": 2733,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": true,
+                    "fault_current_a": 2733,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "DB_A1",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": true,
+                    "fault_current_a": 2715,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": true,
+                    "fault_current_a": 2929,
+                    "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "intended": {
+          "verified": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "allowed": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "run": {
+            "label": "constrained (island-group, intended)",
+            "allowed": [
+              "G1",
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS",
+              "BESS"
+            ],
+            "silent_relaxed": false,
+            "objective": 32210.727924,
+            "solve_time_s": 5.434268,
+            "mip_gap": 0.005,
+            "metrics": {
+              "fuel_l": 18958.999774,
+              "exposure": 487.348532,
+              "silent_h": 24.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 0.0,
+              "reserve_shortfall_h": 1.0,
+              "generator_run_h": 74.0,
+              "generator_starts": 9,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 2.147412,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.051202
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 18958.999774,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 487.348532,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 24.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 1.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 74.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 9.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 32210.727924,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 0.0,
+            "hours_in_silent_windows": 0.0,
+            "hours_outside_silent_windows": 0.0,
+            "intervals": [],
+            "by_mode": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "low-set-one-group",
+      "title": "Lower short-time pickups in the only setting group",
+      "kind": "settings",
+      "description": "Keeps one setting group and lowers the short-time pickups permanently: Q_A and Q_B to 1.5 x Ir, Q_A1 to 4 x Ir. No group change can lag, because there is none.\n",
+      "note": "Faultline does not check load pickup, motor starting or transformer inrush. A 1.5 x Ir (1875 A) short-time pickup on a 1250 A incomer must be checked against them before use.",
+      "overlay": {
+        "patch_settings": {
+          "Q_A": {
+            "normal": {
+              "isd_x": 1.5
+            }
+          },
+          "Q_B": {
+            "normal": {
+              "isd_x": 1.5
+            }
+          },
+          "Q_A1": {
+            "normal": {
+              "isd_x": 4.0
+            }
+          }
+        }
+      },
+      "protection": {
+        "variants": {
+          "all sources": {
+            "faults_solved": 294,
+            "rule_checks": 1159,
+            "counterexamples": 0
+          },
+          "PV offline": {
+            "faults_solved": 294,
+            "rule_checks": 1015,
+            "counterexamples": 0
+          }
+        },
+        "verified_strict": [
+          "G1",
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS",
+          "BESS"
+        ],
+        "verified_intended": [
+          "G1",
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS",
+          "BESS"
+        ],
+        "modes": [
+          {
+            "id": "G1",
+            "sources": [
+              "G1",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 6004,
+              "DB_A1": 5520,
+              "RACK_A1": 3764,
+              "DB_A2": 4565,
+              "MSB_B": 6004,
+              "DB_B1": 3915,
+              "SKT_B1": 1186
+            }
+          },
+          {
+            "id": "G1+G2",
+            "sources": [
+              "G1",
+              "G2",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9440,
+              "DB_A1": 8261,
+              "RACK_A1": 4469,
+              "DB_A2": 6161,
+              "MSB_B": 9440,
+              "DB_B1": 4881,
+              "SKT_B1": 1212
+            }
+          },
+          {
+            "id": "G1+G2+G3",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11664,
+              "DB_A1": 9885,
+              "RACK_A1": 4720,
+              "DB_A2": 6939,
+              "MSB_B": 11664,
+              "DB_B1": 5281,
+              "SKT_B1": 1220
+            }
+          },
+          {
+            "id": "G1+BESS",
+            "sources": [
+              "G1",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 7828,
+              "DB_A1": 7191,
+              "RACK_A1": 4561,
+              "DB_A2": 5882,
+              "MSB_B": 7828,
+              "DB_B1": 4920,
+              "SKT_B1": 1216
+            }
+          },
+          {
+            "id": "G1+G2+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 10874,
+              "DB_A1": 9504,
+              "RACK_A1": 4767,
+              "DB_A2": 7014,
+              "MSB_B": 10874,
+              "DB_B1": 5353,
+              "SKT_B1": 1222
+            }
+          },
+          {
+            "id": "G1+G2+G3+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 12845,
+              "DB_A1": 10871,
+              "RACK_A1": 4872,
+              "DB_A2": 7485,
+              "MSB_B": 12845,
+              "DB_B1": 5540,
+              "SKT_B1": 1224
+            }
+          },
+          {
+            "id": "BESS",
+            "sources": [
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 2504,
+              "DB_A1": 2504,
+              "RACK_A1": 2504,
+              "DB_A2": 2504,
+              "MSB_B": 2504,
+              "DB_B1": 2504,
+              "SKT_B1": 1201
+            }
+          }
+        ]
+      },
+      "by_policy": {
+        "strict": {
+          "verified": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "allowed": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "run": {
+            "label": "constrained (island-group, intended)",
+            "allowed": [
+              "G1",
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS",
+              "BESS"
+            ],
+            "silent_relaxed": false,
+            "objective": 32210.727924,
+            "solve_time_s": 5.434268,
+            "mip_gap": 0.005,
+            "metrics": {
+              "fuel_l": 18958.999774,
+              "exposure": 487.348532,
+              "silent_h": 24.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 0.0,
+              "reserve_shortfall_h": 1.0,
+              "generator_run_h": 74.0,
+              "generator_starts": 9,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 2.147412,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.051202
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 18958.999774,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 487.348532,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 24.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 1.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 74.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 9.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 32210.727924,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 0.0,
+            "hours_in_silent_windows": 0.0,
+            "hours_outside_silent_windows": 0.0,
+            "intervals": [],
+            "by_mode": {}
+          }
+        },
+        "intended": {
+          "verified": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "allowed": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "run": {
+            "label": "constrained (island-group, intended)",
+            "allowed": [
+              "G1",
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS",
+              "BESS"
+            ],
+            "silent_relaxed": false,
+            "objective": 32210.727924,
+            "solve_time_s": 5.434268,
+            "mip_gap": 0.005,
+            "metrics": {
+              "fuel_l": 18958.999774,
+              "exposure": 487.348532,
+              "silent_h": 24.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 0.0,
+              "reserve_shortfall_h": 1.0,
+              "generator_run_h": 74.0,
+              "generator_starts": 9,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 2.147412,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.051202
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 18958.999774,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 487.348532,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 24.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 1.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 74.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 9.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 32210.727924,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 0.0,
+            "hours_in_silent_windows": 0.0,
+            "hours_outside_silent_windows": 0.0,
+            "intervals": [],
+            "by_mode": {}
+          }
+        }
+      }
+    },
+    {
+      "id": "pcs-2pu",
+      "title": "Grid-forming PCS with a 2 pu short-time current rating for 3 s",
+      "kind": "hardware",
+      "description": "Replaces the BESS power conversion system with one that holds 2.0 pu for 3 s (an oversized PCS or a fault-current module). Protection settings unchanged.\n",
+      "note": "Hardware cost; the 2 pu for 3 s figure is a design target, not a product's rating.",
+      "overlay": {
+        "patch_sources": {
+          "BESS": {
+            "current_limit_pu": 2.0,
+            "overload_trip": {
+              "points": [
+                [
+                  1.1,
+                  600
+                ],
+                [
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "protection": {
+        "variants": {
+          "all sources": {
+            "faults_solved": 294,
+            "rule_checks": 1159,
+            "counterexamples": 6
+          },
+          "PV offline": {
+            "faults_solved": 294,
+            "rule_checks": 1015,
+            "counterexamples": 12
+          }
+        },
+        "verified_strict": [
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS"
+        ],
+        "verified_intended": [
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS"
+        ],
+        "modes": [
+          {
+            "id": "G1",
+            "sources": [
+              "G1",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": false,
+            "verified_intended": false,
+            "passes": {
+              "all sources": true,
+              "PV offline": false
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": false
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 2
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {
+              "uncleared or slow fault": 2
+            },
+            "witnesses": [
+              {
+                "variant": "PV offline",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 5199,
+                "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_B at 30 s)"
+              },
+              {
+                "variant": "PV offline",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 5199,
+                "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_A at 30 s)"
+              }
+            ],
+            "min_fault_a": {
+              "MSB_A": 6004,
+              "DB_A1": 5520,
+              "RACK_A1": 3764,
+              "DB_A2": 4565,
+              "MSB_B": 6004,
+              "DB_B1": 3915,
+              "SKT_B1": 1186
+            }
+          },
+          {
+            "id": "G1+G2",
+            "sources": [
+              "G1",
+              "G2",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9440,
+              "DB_A1": 8261,
+              "RACK_A1": 4469,
+              "DB_A2": 6161,
+              "MSB_B": 9440,
+              "DB_B1": 4881,
+              "SKT_B1": 1212
+            }
+          },
+          {
+            "id": "G1+G2+G3",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11664,
+              "DB_A1": 9885,
+              "RACK_A1": 4720,
+              "DB_A2": 6939,
+              "MSB_B": 11664,
+              "DB_B1": 5281,
+              "SKT_B1": 1220
+            }
+          },
+          {
+            "id": "G1+BESS",
+            "sources": [
+              "G1",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9044,
+              "DB_A1": 8298,
+              "RACK_A1": 4567,
+              "DB_A2": 6409,
+              "MSB_B": 9044,
+              "DB_B1": 5021,
+              "SKT_B1": 1216
+            }
+          },
+          {
+            "id": "G1+G2+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11829,
+              "DB_A1": 10185,
+              "RACK_A1": 4767,
+              "DB_A2": 7079,
+              "MSB_B": 11829,
+              "DB_B1": 5353,
+              "SKT_B1": 1222
+            }
+          },
+          {
+            "id": "G1+G2+G3+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 13524,
+              "DB_A1": 11165,
+              "RACK_A1": 4872,
+              "DB_A2": 7485,
+              "MSB_B": 13524,
+              "DB_B1": 5540,
+              "SKT_B1": 1224
+            }
+          },
+          {
+            "id": "BESS",
+            "sources": [
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": false,
+            "verified_intended": false,
+            "passes": {
+              "all sources": false,
+              "PV offline": false
+            },
+            "passes_all_groups": {
+              "all sources": false,
+              "PV offline": false
+            },
+            "design_failures": {
+              "all sources": 6,
+              "PV offline": 10
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {
+              "source-overload race": 12,
+              "uncleared or slow fault": 4
+            },
+            "witnesses": [
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 4412,
+                "message": "BESS carries 2510 A and shuts down after 3 s, before Q_B isolates the fault (41.6 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 4412,
+                "message": "BESS carries 2510 A and shuts down after 3 s, before Q_A isolates the fault (41.6 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 3939,
+                "message": "no device on the path from BESS clears within 5.0 s (fastest sure clearing: Q_B at 52.2 s)"
+              },
+              {
+                "variant": "all sources",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 3939,
+                "message": "no device on the path from BESS clears within 5.0 s (fastest sure clearing: Q_A at 52.2 s)"
+              }
+            ],
+            "min_fault_a": {
+              "MSB_A": 4174,
+              "DB_A1": 4174,
+              "RACK_A1": 4063,
+              "DB_A2": 4174,
+              "MSB_B": 4174,
+              "DB_B1": 4174,
+              "SKT_B1": 1201
+            }
+          }
+        ]
+      },
+      "by_policy": {
+        "strict": {
+          "verified": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "allowed": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "run": {
+            "label": "constrained",
+            "allowed": [
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS"
+            ],
+            "silent_relaxed": true,
+            "objective": 34220.058026,
+            "solve_time_s": 0.023905,
+            "mip_gap": 0.0,
+            "metrics": {
+              "fuel_l": 19967.117801,
+              "exposure": 1415.28125,
+              "silent_h": 0.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 9.0,
+              "reserve_shortfall_h": 0.0,
+              "generator_run_h": 96.0,
+              "generator_starts": 1,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 0.02948,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.053924
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 19967.117801,
+              "delta": 1008.118027,
+              "delta_pct": 5.317359
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 1415.28125,
+              "delta": 927.932718,
+              "delta_pct": 190.404332
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 0.0,
+              "delta": -24.0,
+              "delta_pct": -100.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 9.0,
+              "delta": 9.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 0.0,
+              "delta": -1.0,
+              "delta_pct": -100.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 96.0,
+              "delta": 22.0,
+              "delta_pct": 29.72973
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 1.0,
+              "delta": -8.0,
+              "delta_pct": -88.888889
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 34220.058026,
+              "delta": 2009.330102,
+              "delta_pct": 6.238077
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 24.0,
+            "hours_in_silent_windows": 9.0,
+            "hours_outside_silent_windows": 15.0,
+            "intervals": [
+              9,
+              10,
+              11,
+              22,
+              23,
+              24,
+              25,
+              26,
+              33,
+              34,
+              35,
+              47,
+              48,
+              49,
+              52,
+              53,
+              59,
+              73,
+              74,
+              75,
+              76,
+              93,
+              94,
+              95
+            ],
+            "by_mode": {
+              "BESS": {
+                "hours": 24.0,
+                "failures_by_rule": {
+                  "source-overload race": 12,
+                  "uncleared or slow fault": 4
+                },
+                "witnesses": [
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 4412,
+                    "message": "BESS carries 2510 A and shuts down after 3 s, before Q_B isolates the fault (41.6 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 4412,
+                    "message": "BESS carries 2510 A and shuts down after 3 s, before Q_A isolates the fault (41.6 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 3939,
+                    "message": "no device on the path from BESS clears within 5.0 s (fastest sure clearing: Q_B at 52.2 s)"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 3939,
+                    "message": "no device on the path from BESS clears within 5.0 s (fastest sure clearing: Q_A at 52.2 s)"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "intended": {
+          "verified": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "allowed": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "run": {
+            "label": "constrained",
+            "allowed": [
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS"
+            ],
+            "silent_relaxed": true,
+            "objective": 34220.058026,
+            "solve_time_s": 0.023905,
+            "mip_gap": 0.0,
+            "metrics": {
+              "fuel_l": 19967.117801,
+              "exposure": 1415.28125,
+              "silent_h": 0.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 9.0,
+              "reserve_shortfall_h": 0.0,
+              "generator_run_h": 96.0,
+              "generator_starts": 1,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 0.02948,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.053924
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 19967.117801,
+              "delta": 1008.118027,
+              "delta_pct": 5.317359
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 1415.28125,
+              "delta": 927.932718,
+              "delta_pct": 190.404332
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 0.0,
+              "delta": -24.0,
+              "delta_pct": -100.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 9.0,
+              "delta": 9.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 0.0,
+              "delta": -1.0,
+              "delta_pct": -100.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 96.0,
+              "delta": 22.0,
+              "delta_pct": 29.72973
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 1.0,
+              "delta": -8.0,
+              "delta_pct": -88.888889
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 34220.058026,
+              "delta": 2009.330102,
+              "delta_pct": 6.238077
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 24.0,
+            "hours_in_silent_windows": 9.0,
+            "hours_outside_silent_windows": 15.0,
+            "intervals": [
+              9,
+              10,
+              11,
+              22,
+              23,
+              24,
+              25,
+              26,
+              33,
+              34,
+              35,
+              47,
+              48,
+              49,
+              52,
+              53,
+              59,
+              73,
+              74,
+              75,
+              76,
+              93,
+              94,
+              95
+            ],
+            "by_mode": {
+              "BESS": {
+                "hours": 24.0,
+                "failures_by_rule": {
+                  "source-overload race": 12,
+                  "uncleared or slow fault": 4
+                },
+                "witnesses": [
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 4412,
+                    "message": "BESS carries 2510 A and shuts down after 3 s, before Q_B isolates the fault (41.6 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 4412,
+                    "message": "BESS carries 2510 A and shuts down after 3 s, before Q_A isolates the fault (41.6 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 3939,
+                    "message": "no device on the path from BESS clears within 5.0 s (fastest sure clearing: Q_B at 52.2 s)"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 3939,
+                    "message": "no device on the path from BESS clears within 5.0 s (fastest sure clearing: Q_A at 52.2 s)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "type-b-mcbs",
+      "title": "Type B MCBs on the final circuits",
+      "kind": "devices",
+      "description": "Changes the rack circuit F_RA1 and the socket circuit F_SB1 from Type C to Type B (magnetic band 3 to 5 In instead of 5 to 10 In).\n",
+      "note": "Cheap; included to test whether it addresses the counterexamples that occur here.",
+      "overlay": {
+        "patch_devices": {
+          "F_RA1": {
+            "curve": "B"
+          },
+          "F_SB1": {
+            "curve": "B"
+          }
+        }
+      },
+      "protection": {
+        "variants": {
+          "all sources": {
+            "faults_solved": 294,
+            "rule_checks": 1159,
+            "counterexamples": 19
+          },
+          "PV offline": {
+            "faults_solved": 294,
+            "rule_checks": 1015,
+            "counterexamples": 18
+          }
+        },
+        "verified_strict": [
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS"
+        ],
+        "verified_intended": [
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS"
+        ],
+        "modes": [
+          {
+            "id": "G1",
+            "sources": [
+              "G1",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": false,
+            "verified_intended": false,
+            "passes": {
+              "all sources": true,
+              "PV offline": false
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": false
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 2
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {
+              "uncleared or slow fault": 2
+            },
+            "witnesses": [
+              {
+                "variant": "PV offline",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 5199,
+                "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_B at 30 s)"
+              },
+              {
+                "variant": "PV offline",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 5199,
+                "message": "no device on the path from G1 clears within 5.0 s (fastest sure clearing: Q_A at 30 s)"
+              }
+            ],
+            "min_fault_a": {
+              "MSB_A": 6004,
+              "DB_A1": 5520,
+              "RACK_A1": 3764,
+              "DB_A2": 4565,
+              "MSB_B": 6004,
+              "DB_B1": 3915,
+              "SKT_B1": 1186
+            }
+          },
+          {
+            "id": "G1+G2",
+            "sources": [
+              "G1",
+              "G2",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9440,
+              "DB_A1": 8261,
+              "RACK_A1": 4469,
+              "DB_A2": 6161,
+              "MSB_B": 9440,
+              "DB_B1": 4881,
+              "SKT_B1": 1212
+            }
+          },
+          {
+            "id": "G1+G2+G3",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11664,
+              "DB_A1": 9885,
+              "RACK_A1": 4720,
+              "DB_A2": 6939,
+              "MSB_B": 11664,
+              "DB_B1": 5281,
+              "SKT_B1": 1220
+            }
+          },
+          {
+            "id": "G1+BESS",
+            "sources": [
+              "G1",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 7828,
+              "DB_A1": 7191,
+              "RACK_A1": 4561,
+              "DB_A2": 5882,
+              "MSB_B": 7828,
+              "DB_B1": 4920,
+              "SKT_B1": 1216
+            }
+          },
+          {
+            "id": "G1+G2+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 10874,
+              "DB_A1": 9504,
+              "RACK_A1": 4767,
+              "DB_A2": 7014,
+              "MSB_B": 10874,
+              "DB_B1": 5353,
+              "SKT_B1": 1222
+            }
+          },
+          {
+            "id": "G1+G2+G3+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 12845,
+              "DB_A1": 10871,
+              "RACK_A1": 4872,
+              "DB_A2": 7485,
+              "MSB_B": 12845,
+              "DB_B1": 5540,
+              "SKT_B1": 1224
+            }
+          },
+          {
+            "id": "BESS",
+            "sources": [
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": false,
+            "verified_intended": false,
+            "passes": {
+              "all sources": false,
+              "PV offline": false
+            },
+            "passes_all_groups": {
+              "all sources": false,
+              "PV offline": false
+            },
+            "design_failures": {
+              "all sources": 19,
+              "PV offline": 16
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {
+              "source-overload race": 29,
+              "uncleared or slow fault": 6
+            },
+            "witnesses": [
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 2733,
+                "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "MSB_A",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 2733,
+                "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "source_survival",
+                "label": "source-overload race",
+                "severity": "supply lost",
+                "case": "max",
+                "bus": "DB_A1",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 2715,
+                "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+              },
+              {
+                "variant": "all sources",
+                "rule": "sensitivity",
+                "label": "uncleared or slow fault",
+                "severity": "uncleared",
+                "case": "min",
+                "bus": "MSB_B",
+                "fault_type": "LL",
+                "groups": [
+                  "normal"
+                ],
+                "mismatch": false,
+                "fault_current_a": 2929,
+                "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+              }
+            ],
+            "min_fault_a": {
+              "MSB_A": 2504,
+              "DB_A1": 2504,
+              "RACK_A1": 2504,
+              "DB_A2": 2504,
+              "MSB_B": 2504,
+              "DB_B1": 2504,
+              "SKT_B1": 1201
+            }
+          }
+        ]
+      },
+      "by_policy": {
+        "strict": {
+          "verified": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "allowed": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "run": {
+            "label": "constrained",
+            "allowed": [
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS"
+            ],
+            "silent_relaxed": true,
+            "objective": 34220.058026,
+            "solve_time_s": 0.023905,
+            "mip_gap": 0.0,
+            "metrics": {
+              "fuel_l": 19967.117801,
+              "exposure": 1415.28125,
+              "silent_h": 0.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 9.0,
+              "reserve_shortfall_h": 0.0,
+              "generator_run_h": 96.0,
+              "generator_starts": 1,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 0.02948,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.053924
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 19967.117801,
+              "delta": 1008.118027,
+              "delta_pct": 5.317359
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 1415.28125,
+              "delta": 927.932718,
+              "delta_pct": 190.404332
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 0.0,
+              "delta": -24.0,
+              "delta_pct": -100.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 9.0,
+              "delta": 9.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 0.0,
+              "delta": -1.0,
+              "delta_pct": -100.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 96.0,
+              "delta": 22.0,
+              "delta_pct": 29.72973
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 1.0,
+              "delta": -8.0,
+              "delta_pct": -88.888889
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 34220.058026,
+              "delta": 2009.330102,
+              "delta_pct": 6.238077
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 24.0,
+            "hours_in_silent_windows": 9.0,
+            "hours_outside_silent_windows": 15.0,
+            "intervals": [
+              9,
+              10,
+              11,
+              22,
+              23,
+              24,
+              25,
+              26,
+              33,
+              34,
+              35,
+              47,
+              48,
+              49,
+              52,
+              53,
+              59,
+              73,
+              74,
+              75,
+              76,
+              93,
+              94,
+              95
+            ],
+            "by_mode": {
+              "BESS": {
+                "hours": 24.0,
+                "failures_by_rule": {
+                  "source-overload race": 29,
+                  "uncleared or slow fault": 6
+                },
+                "witnesses": [
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2733,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2733,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "DB_A1",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2715,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2929,
+                    "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "intended": {
+          "verified": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "allowed": [
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS"
+          ],
+          "run": {
+            "label": "constrained",
+            "allowed": [
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS"
+            ],
+            "silent_relaxed": true,
+            "objective": 34220.058026,
+            "solve_time_s": 0.023905,
+            "mip_gap": 0.0,
+            "metrics": {
+              "fuel_l": 19967.117801,
+              "exposure": 1415.28125,
+              "silent_h": 0.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 9.0,
+              "reserve_shortfall_h": 0.0,
+              "generator_run_h": 96.0,
+              "generator_starts": 1,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 0.02948,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.053924
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 19967.117801,
+              "delta": 1008.118027,
+              "delta_pct": 5.317359
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 1415.28125,
+              "delta": 927.932718,
+              "delta_pct": 190.404332
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 0.0,
+              "delta": -24.0,
+              "delta_pct": -100.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 9.0,
+              "delta": 9.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 0.0,
+              "delta": -1.0,
+              "delta_pct": -100.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 96.0,
+              "delta": 22.0,
+              "delta_pct": 29.72973
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 1.0,
+              "delta": -8.0,
+              "delta_pct": -88.888889
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 34220.058026,
+              "delta": 2009.330102,
+              "delta_pct": 6.238077
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 24.0,
+            "hours_in_silent_windows": 9.0,
+            "hours_outside_silent_windows": 15.0,
+            "intervals": [
+              9,
+              10,
+              11,
+              22,
+              23,
+              24,
+              25,
+              26,
+              33,
+              34,
+              35,
+              47,
+              48,
+              49,
+              52,
+              53,
+              59,
+              73,
+              74,
+              75,
+              76,
+              93,
+              94,
+              95
+            ],
+            "by_mode": {
+              "BESS": {
+                "hours": 24.0,
+                "failures_by_rule": {
+                  "source-overload race": 29,
+                  "uncleared or slow fault": 6
+                },
+                "witnesses": [
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2733,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "MSB_A",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2733,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A isolates the fault (108 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "source_survival",
+                    "label": "source-overload race",
+                    "severity": "supply lost",
+                    "case": "max",
+                    "bus": "DB_A1",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2715,
+                    "message": "BESS carries 1506 A and shuts down after 2 s, before Q_A1 isolates the fault (8.79 s); the healthy part of the system loses supply"
+                  },
+                  {
+                    "variant": "all sources",
+                    "rule": "sensitivity",
+                    "label": "uncleared or slow fault",
+                    "severity": "uncleared",
+                    "case": "min",
+                    "bus": "MSB_B",
+                    "fault_type": "LL",
+                    "groups": [
+                      "normal"
+                    ],
+                    "mismatch": false,
+                    "fault_current_a": 2929,
+                    "message": "no device on the path from PV clears within 5.0 s (fastest sure clearing: Q_B at 94.4 s)"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pcs-2pu-mid-set",
+      "title": "2 pu PCS plus moderate short-time pickups",
+      "kind": "hardware and settings",
+      "description": "Combines the 2 pu for 3 s PCS with moderate pickups in the only setting group: Q_A and Q_B to 2 x Ir (2500 A), Q_A1 to 4 x Ir. Less aggressive than 1.5 x Ir on the incomers.\n",
+      "note": "Hardware cost, plus the same load-pickup and inrush check as the low-set fix at a higher margin. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS limit of at least 1.5 pu.",
+      "overlay": {
+        "patch_sources": {
+          "BESS": {
+            "current_limit_pu": 2.0,
+            "overload_trip": {
+              "points": [
+                [
+                  1.1,
+                  600
+                ],
+                [
+                  2.0,
+                  3.0
+                ]
+              ]
+            }
+          }
+        },
+        "patch_settings": {
+          "Q_A": {
+            "normal": {
+              "isd_x": 2.0
+            }
+          },
+          "Q_B": {
+            "normal": {
+              "isd_x": 2.0
+            }
+          },
+          "Q_A1": {
+            "normal": {
+              "isd_x": 4.0
+            }
+          }
+        }
+      },
+      "protection": {
+        "variants": {
+          "all sources": {
+            "faults_solved": 294,
+            "rule_checks": 1159,
+            "counterexamples": 0
+          },
+          "PV offline": {
+            "faults_solved": 294,
+            "rule_checks": 1015,
+            "counterexamples": 0
+          }
+        },
+        "verified_strict": [
+          "G1",
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS",
+          "BESS"
+        ],
+        "verified_intended": [
+          "G1",
+          "G1+G2",
+          "G1+G2+G3",
+          "G1+BESS",
+          "G1+G2+BESS",
+          "G1+G2+G3+BESS",
+          "BESS"
+        ],
+        "modes": [
+          {
+            "id": "G1",
+            "sources": [
+              "G1",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 6004,
+              "DB_A1": 5520,
+              "RACK_A1": 3764,
+              "DB_A2": 4565,
+              "MSB_B": 6004,
+              "DB_B1": 3915,
+              "SKT_B1": 1186
+            }
+          },
+          {
+            "id": "G1+G2",
+            "sources": [
+              "G1",
+              "G2",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9440,
+              "DB_A1": 8261,
+              "RACK_A1": 4469,
+              "DB_A2": 6161,
+              "MSB_B": 9440,
+              "DB_B1": 4881,
+              "SKT_B1": 1212
+            }
+          },
+          {
+            "id": "G1+G2+G3",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11664,
+              "DB_A1": 9885,
+              "RACK_A1": 4720,
+              "DB_A2": 6939,
+              "MSB_B": 11664,
+              "DB_B1": 5281,
+              "SKT_B1": 1220
+            }
+          },
+          {
+            "id": "G1+BESS",
+            "sources": [
+              "G1",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 9044,
+              "DB_A1": 8298,
+              "RACK_A1": 4567,
+              "DB_A2": 6409,
+              "MSB_B": 9044,
+              "DB_B1": 5021,
+              "SKT_B1": 1216
+            }
+          },
+          {
+            "id": "G1+G2+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 11829,
+              "DB_A1": 10185,
+              "RACK_A1": 4767,
+              "DB_A2": 7079,
+              "MSB_B": 11829,
+              "DB_B1": 5353,
+              "SKT_B1": 1222
+            }
+          },
+          {
+            "id": "G1+G2+G3+BESS",
+            "sources": [
+              "G1",
+              "G2",
+              "G3",
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 13524,
+              "DB_A1": 11165,
+              "RACK_A1": 4872,
+              "DB_A2": 7485,
+              "MSB_B": 13524,
+              "DB_B1": 5540,
+              "SKT_B1": 1224
+            }
+          },
+          {
+            "id": "BESS",
+            "sources": [
+              "BESS",
+              "PV"
+            ],
+            "intended_group": "normal",
+            "verified_strict": true,
+            "verified_intended": true,
+            "passes": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "passes_all_groups": {
+              "all sources": true,
+              "PV offline": true
+            },
+            "design_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "mismatch_failures": {
+              "all sources": 0,
+              "PV offline": 0
+            },
+            "failures_by_rule": {},
+            "witnesses": [],
+            "min_fault_a": {
+              "MSB_A": 4174,
+              "DB_A1": 4174,
+              "RACK_A1": 4063,
+              "DB_A2": 4174,
+              "MSB_B": 4174,
+              "DB_B1": 4174,
+              "SKT_B1": 1201
+            }
+          }
+        ]
+      },
+      "by_policy": {
+        "strict": {
+          "verified": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "allowed": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "run": {
+            "label": "constrained (island-group, intended)",
+            "allowed": [
+              "G1",
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS",
+              "BESS"
+            ],
+            "silent_relaxed": false,
+            "objective": 32210.727924,
+            "solve_time_s": 5.434268,
+            "mip_gap": 0.005,
+            "metrics": {
+              "fuel_l": 18958.999774,
+              "exposure": 487.348532,
+              "silent_h": 24.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 0.0,
+              "reserve_shortfall_h": 1.0,
+              "generator_run_h": 74.0,
+              "generator_starts": 9,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 2.147412,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.051202
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 18958.999774,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 487.348532,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 24.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 1.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 74.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 9.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 32210.727924,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 0.0,
+            "hours_in_silent_windows": 0.0,
+            "hours_outside_silent_windows": 0.0,
+            "intervals": [],
+            "by_mode": {}
+          }
+        },
+        "intended": {
+          "verified": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "allowed": [
+            "G1",
+            "G1+G2",
+            "G1+G2+G3",
+            "G1+BESS",
+            "G1+G2+BESS",
+            "G1+G2+G3+BESS",
+            "BESS"
+          ],
+          "run": {
+            "label": "constrained (island-group, intended)",
+            "allowed": [
+              "G1",
+              "G1+G2",
+              "G1+G2+G3",
+              "G1+BESS",
+              "G1+G2+BESS",
+              "G1+G2+G3+BESS",
+              "BESS"
+            ],
+            "silent_relaxed": false,
+            "objective": 32210.727924,
+            "solve_time_s": 5.434268,
+            "mip_gap": 0.005,
+            "metrics": {
+              "fuel_l": 18958.999774,
+              "exposure": 487.348532,
+              "silent_h": 24.0,
+              "silent_required_h": 9.0,
+              "silent_violation_h": 0.0,
+              "reserve_shortfall_h": 1.0,
+              "generator_run_h": 74.0,
+              "generator_starts": 9,
+              "low_load_h": 0.0,
+              "unserved_kwh": 0.0,
+              "battery_cycles": 2.147412,
+              "renewable_fraction": 0.189218,
+              "pv_curtailed_kwh": 0.0,
+              "convoys": 0.051202
+            }
+          },
+          "deltas": {
+            "fuel_l": {
+              "label": "Fuel (L)",
+              "unconstrained": 18958.999774,
+              "constrained": 18958.999774,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "exposure": {
+              "label": "Exposure index (illustrative)",
+              "unconstrained": 487.348532,
+              "constrained": 487.348532,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_h": {
+              "label": "Silent hours (no set running)",
+              "unconstrained": 24.0,
+              "constrained": 24.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "silent_violation_h": {
+              "label": "Emission-control breach hours",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "reserve_shortfall_h": {
+              "label": "Hours below the reserve requirement",
+              "unconstrained": 1.0,
+              "constrained": 1.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_run_h": {
+              "label": "Generator run time (set-hours)",
+              "unconstrained": 74.0,
+              "constrained": 74.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "generator_starts": {
+              "label": "Generator starts",
+              "unconstrained": 9.0,
+              "constrained": 9.0,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            },
+            "low_load_h": {
+              "label": "Set-hours below 30 % load",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "unserved_kwh": {
+              "label": "Unserved energy (kWh)",
+              "unconstrained": 0.0,
+              "constrained": 0.0,
+              "delta": 0.0,
+              "delta_pct": null
+            },
+            "objective": {
+              "label": "Dispatch objective (cost units)",
+              "unconstrained": 32210.727924,
+              "constrained": 32210.727924,
+              "delta": 0.0,
+              "delta_pct": 0.0
+            }
+          },
+          "unconstrained_unverified": {
+            "hours": 0.0,
+            "hours_in_silent_windows": 0.0,
+            "hours_outside_silent_windows": 0.0,
+            "intervals": [],
+            "by_mode": {}
+          }
+        }
+      }
+    }
+  ],
+  "best_fix": "low-set-one-group",
+  "limit_sweep": [
+    {
+      "limit_pu": 1.1,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 27,
+      "failures_by_rule": {
+        "source-overload race": 20,
+        "uncleared or slow fault": 7
+      }
+    },
+    {
+      "limit_pu": 1.2,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 35,
+      "failures_by_rule": {
+        "source-overload race": 29,
+        "uncleared or slow fault": 6
+      }
+    },
+    {
+      "limit_pu": 1.5,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 30,
+      "failures_by_rule": {
+        "source-overload race": 24,
+        "uncleared or slow fault": 6
+      }
+    },
+    {
+      "limit_pu": 2.0,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 14,
+      "failures_by_rule": {
+        "source-overload race": 12,
+        "uncleared or slow fault": 2
+      }
+    },
+    {
+      "limit_pu": 2.5,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 14,
+      "failures_by_rule": {
+        "source-overload race": 12,
+        "uncleared or slow fault": 2
+      }
+    },
+    {
+      "limit_pu": 3.0,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 10,
+      "failures_by_rule": {
+        "source-overload race": 8,
+        "uncleared or slow fault": 2
+      }
+    },
+    {
+      "limit_pu": 3.5,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 10,
+      "failures_by_rule": {
+        "source-overload race": 8,
+        "uncleared or slow fault": 2
+      }
+    },
+    {
+      "limit_pu": 4.0,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 10,
+      "failures_by_rule": {
+        "source-overload race": 8,
+        "uncleared or slow fault": 2
+      }
+    },
+    {
+      "limit_pu": 5.0,
+      "verified_strict": false,
+      "verified_intended": false,
+      "failures": 10,
+      "failures_by_rule": {
+        "source-overload race": 8,
+        "uncleared or slow fault": 2
+      }
+    }
+  ],
+  "tradeoff": [
+    {
+      "lambda": 0.0,
+      "design": "unconstrained",
+      "fuel_l": 18889.392913,
+      "exposure": 669.421947,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 30582.772012,
+      "mip_gap": 0.004993,
+      "status": "ok",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1": 1.0,
+        "G1+BESS": 69.0,
+        "G1+G2+BESS": 2.0
+      }
+    },
+    {
+      "lambda": 0.0,
+      "design": "constrained, base design",
+      "fuel_l": 19967.117801,
+      "exposure": 1415.345174,
+      "silent_h": 0.0,
+      "silent_violation_h": 9.0,
+      "reserve_shortfall_h": 0.0,
+      "objective": 29974.214276,
+      "mip_gap": 0.0,
+      "status": "ok",
+      "mode_hours": {
+        "G1+BESS": 96.0
+      }
+    },
+    {
+      "lambda": 0.0,
+      "design": "constrained, fix: low-set-one-group",
+      "fuel_l": 18889.392913,
+      "exposure": 669.421947,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 30582.772012,
+      "mip_gap": 0.004993,
+      "status": "ok",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1": 1.0,
+        "G1+BESS": 69.0,
+        "G1+G2+BESS": 2.0
+      },
+      "same_as_unconstrained": true
+    },
+    {
+      "lambda": 1.0,
+      "design": "unconstrained",
+      "fuel_l": 18878.614714,
+      "exposure": 531.478522,
+      "silent_h": 25.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 31150.529839,
+      "mip_gap": 0.004029,
+      "status": "ok",
+      "mode_hours": {
+        "BESS": 25.0,
+        "G1+BESS": 69.0,
+        "G1+G2+BESS": 2.0
+      }
+    },
+    {
+      "lambda": 1.0,
+      "design": "constrained, base design",
+      "fuel_l": 19967.117801,
+      "exposure": 1415.28125,
+      "silent_h": 0.0,
+      "silent_violation_h": 9.0,
+      "reserve_shortfall_h": 0.0,
+      "objective": 31389.495526,
+      "mip_gap": 0.0,
+      "status": "ok",
+      "mode_hours": {
+        "G1+BESS": 96.0
+      }
+    },
+    {
+      "lambda": 1.0,
+      "design": "constrained, fix: low-set-one-group",
+      "fuel_l": 18878.614714,
+      "exposure": 531.478522,
+      "silent_h": 25.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 31150.529839,
+      "mip_gap": 0.004029,
+      "status": "ok",
+      "mode_hours": {
+        "BESS": 25.0,
+        "G1+BESS": 69.0,
+        "G1+G2+BESS": 2.0
+      },
+      "same_as_unconstrained": true
+    },
+    {
+      "lambda": 3.0,
+      "design": "unconstrained",
+      "fuel_l": 18958.999774,
+      "exposure": 487.348532,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 32210.727924,
+      "mip_gap": 0.005,
+      "status": "ok",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1+BESS": 70.0,
+        "G1+G2+BESS": 2.0
+      }
+    },
+    {
+      "lambda": 3.0,
+      "design": "constrained, base design",
+      "fuel_l": 19967.117801,
+      "exposure": 1415.28125,
+      "silent_h": 0.0,
+      "silent_violation_h": 9.0,
+      "reserve_shortfall_h": 0.0,
+      "objective": 34220.058026,
+      "mip_gap": 0.0,
+      "status": "ok",
+      "mode_hours": {
+        "G1+BESS": 96.0
+      }
+    },
+    {
+      "lambda": 3.0,
+      "design": "constrained, fix: low-set-one-group",
+      "fuel_l": 18958.999774,
+      "exposure": 487.348532,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 32210.727924,
+      "mip_gap": 0.005,
+      "status": "ok",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1+BESS": 70.0,
+        "G1+G2+BESS": 2.0
+      },
+      "same_as_unconstrained": true
+    },
+    {
+      "lambda": 10.0,
+      "design": "unconstrained",
+      "fuel_l": 18995.89604,
+      "exposure": 462.271601,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 35488.740509,
+      "mip_gap": 0.008547,
+      "status": "time limit",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1+BESS": 70.0,
+        "G1+G2+BESS": 2.0
+      }
+    },
+    {
+      "lambda": 10.0,
+      "design": "constrained, base design",
+      "fuel_l": 20081.453428,
+      "exposure": 1373.727509,
+      "silent_h": 0.0,
+      "silent_violation_h": 9.0,
+      "reserve_shortfall_h": 0.0,
+      "objective": 43951.160388,
+      "mip_gap": 0.0,
+      "status": "ok",
+      "mode_hours": {
+        "G1+BESS": 96.0
+      }
+    },
+    {
+      "lambda": 10.0,
+      "design": "constrained, fix: low-set-one-group",
+      "fuel_l": 18995.89604,
+      "exposure": 462.271601,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 35488.740509,
+      "mip_gap": 0.008547,
+      "status": "time limit",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1+BESS": 70.0,
+        "G1+G2+BESS": 2.0
+      },
+      "same_as_unconstrained": true
+    },
+    {
+      "lambda": 30.0,
+      "design": "unconstrained",
+      "fuel_l": 18999.749293,
+      "exposure": 462.76639,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 44757.0934,
+      "mip_gap": 0.01483,
+      "status": "time limit",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1+BESS": 70.0,
+        "G1+G2+BESS": 2.0
+      }
+    },
+    {
+      "lambda": 30.0,
+      "design": "constrained, base design",
+      "fuel_l": 20202.776442,
+      "exposure": 1357.521068,
+      "silent_h": 0.0,
+      "silent_violation_h": 9.0,
+      "reserve_shortfall_h": 0.0,
+      "objective": 71193.835373,
+      "mip_gap": 0.0,
+      "status": "ok",
+      "mode_hours": {
+        "G1+BESS": 96.0
+      }
+    },
+    {
+      "lambda": 30.0,
+      "design": "constrained, fix: low-set-one-group",
+      "fuel_l": 18999.749293,
+      "exposure": 462.76639,
+      "silent_h": 24.0,
+      "silent_violation_h": 0.0,
+      "reserve_shortfall_h": 1.0,
+      "objective": 44757.0934,
+      "mip_gap": 0.01483,
+      "status": "time limit",
+      "mode_hours": {
+        "BESS": 24.0,
+        "G1+BESS": 70.0,
+        "G1+G2+BESS": 2.0
+      },
+      "same_as_unconstrained": true
+    }
+  ],
+  "claim": {
+    "held": true,
+    "silent_mode": "BESS",
+    "findings": [
+      "Battery-only mode 'BESS' is NOT verified (strict policy); 35 counterexamples over both variants.",
+      "Lowest min-case three-phase fault current at MSB_A: mode 'BESS' (2504 A); battery-only 2504 A.",
+      "Most counterexamples: mode 'BESS' (35).",
+      "Other unverified modes: G1 (the claim does not say silent mode is the only weak state).",
+      "The unconstrained dispatcher spends 24 h in unverified modes: 9 h of 9 required silent hours and 15 h outside them.",
+      "The constrained dispatcher enters no unverified mode (checked per interval); it breaks emission control for 9 h.",
+      "Best fix under the strict policy: 'low-set-one-group'; battery-only mode verified: True."
+    ],
+    "reference_bus": "MSB_A",
+    "failures_by_mode": {
+      "G1": 2,
+      "G1+G2": 0,
+      "G1+G2+G3": 0,
+      "G1+BESS": 0,
+      "G1+G2+BESS": 0,
+      "G1+G2+G3+BESS": 0,
+      "BESS": 35
+    },
+    "min_fault_a_by_mode": {
+      "G1": 6004,
+      "G1+G2": 9440,
+      "G1+G2+G3": 11664,
+      "G1+BESS": 7828,
+      "G1+G2+BESS": 10874,
+      "G1+G2+G3+BESS": 12845,
+      "BESS": 2504
+    }
+  },
+  "timings_s": {
+    "network_s": 0.017599,
+    "protection_s": 0.232141,
+    "dispatch_s": 5.472068,
+    "fixes_s": 6.625642,
+    "tradeoff_s": 67.974455,
+    "total_s": 80.641494
+  },
+  "assumptions": {
+    "network": [
+      "Topology and data read from DXF block attributes by boardcheck; check them against the drawing.",
+      "One operating mode ('normal') with every source in service was generated; add other modes by hand.",
+      "Synthetic site. Scale (1 to 3 MW class), MV/LV switchgear, BESS, PV and diesel sets follow the public job posting cited in the design report; no value comes from any real site or company design.",
+      "Assumed BESS: 1500 kVA grid-forming PCS, current limit 1.2 pu, overload trip after 2.0 s at 1.2 pu and 600 s at 1.1 pu, ieee2800 negative-sequence policy with gain 2. These are generic values inside the 1.1 to 2 pu range in the design report; they are not a product's data.",
+      "Assumed PV: 1000 kVA grid-following, limit 1.1 pu, reactive gain k = 2, no active current during the fault, no negative-sequence current.",
+      "Assumed gensets (from drawing attributes): 1000 kVA, X''d 0.16 pu, X/R 15, neutral earthed. Subtransient model only; no AC decrement and no AVR field forcing.",
+      "MV protection (generator breakers, MV feeder relays) is not modelled, and MV faults are not studied. In the battery-only mode the 11 kV system has no earthed neutral (all transformers are delta on the MV side); a real design needs an earthing transformer.",
+      "Setting groups are system-wide (Faultline v0.2). The base design has one group, 'normal'."
+    ],
+    "site": [
+      "Sets start in a fixed order (G1, then G2, then G3), so the mode list has three set counts with and without the BESS, plus battery-only.",
+      "Exposure parameters are illustrative and should be swept; they describe no real sensor and are not a detection model.",
+      "Reserve: the battery must cover a 3 h silent period starting at any non-silent interval (T = 3 h, p = 1)."
+    ]
+  }
+}

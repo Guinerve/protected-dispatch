@@ -1,0 +1,217 @@
+schema_version: '0.1'
+name: expeditionary-compute-site
+description: Exported by boardcheck from site_sld.dxf. Every value comes from block
+  attributes in the drawing.
+buses:
+- id: MV
+  kv: 11.0
+  has_load: false
+  fault_study: false
+  description: 11 kV site switchgear (MV faults not studied)
+- id: MSB_A
+  kv: 0.415
+  description: LV main switchboard A, compute hall A
+- id: DB_A1
+  kv: 0.415
+  description: compute row 1 distribution board
+- id: RACK_A1
+  kv: 0.415
+  description: rack row 1 power distribution unit
+- id: DB_A2
+  kv: 0.415
+  description: cooling plant distribution board
+- id: MSB_B
+  kv: 0.415
+  description: LV main switchboard B, support
+- id: DB_B1
+  kv: 0.415
+  description: communications and camp distribution board
+- id: SKT_B1
+  kv: 0.415
+  description: socket-outlet final circuit (far end)
+- id: BESS_LV
+  kv: 0.69
+  fault_study: false
+  description: BESS inverter terminals (0.69 kV)
+- id: PV_LV
+  kv: 0.69
+  fault_study: false
+  description: PV inverter terminals (0.69 kV)
+branches:
+- kind: transformer
+  id: TX_A
+  from: MV
+  to: MSB_A
+  sn_kva: 1000.0
+  uk_pct: 6.0
+  x_r: 6.0
+  vector_group: Dyn11
+- kind: cable
+  id: C_A1
+  from: MSB_A
+  to: DB_A1
+  length_m: 80.0
+  r1_ohm_per_km: 0.0754
+  x1_ohm_per_km: 0.071
+  r0_ohm_per_km: 0.3016
+  x0_ohm_per_km: 0.284
+  parallel: 2
+- kind: cable
+  id: C_RA1
+  from: DB_A1
+  to: RACK_A1
+  length_m: 25.0
+  r1_ohm_per_km: 1.15
+  x1_ohm_per_km: 0.08
+  r0_ohm_per_km: 4.6
+  x0_ohm_per_km: 0.32
+- kind: cable
+  id: C_A2
+  from: MSB_A
+  to: DB_A2
+  length_m: 120.0
+  r1_ohm_per_km: 0.0991
+  x1_ohm_per_km: 0.072
+  r0_ohm_per_km: 0.3964
+  x0_ohm_per_km: 0.288
+- kind: transformer
+  id: TX_B
+  from: MV
+  to: MSB_B
+  sn_kva: 1000.0
+  uk_pct: 6.0
+  x_r: 6.0
+  vector_group: Dyn11
+- kind: cable
+  id: C_B1
+  from: MSB_B
+  to: DB_B1
+  length_m: 150.0
+  r1_ohm_per_km: 0.153
+  x1_ohm_per_km: 0.072
+  r0_ohm_per_km: 0.612
+  x0_ohm_per_km: 0.288
+- kind: cable
+  id: C_SB1
+  from: DB_B1
+  to: SKT_B1
+  length_m: 40.0
+  r1_ohm_per_km: 3.08
+  x1_ohm_per_km: 0.09
+  r0_ohm_per_km: 12.32
+  x0_ohm_per_km: 0.36
+- kind: transformer
+  id: TX_BESS
+  from: MV
+  to: BESS_LV
+  sn_kva: 2000.0
+  uk_pct: 6.0
+  x_r: 8.0
+  vector_group: Dyn11
+- kind: transformer
+  id: TX_PV
+  from: MV
+  to: PV_LV
+  sn_kva: 1250.0
+  uk_pct: 6.0
+  x_r: 8.0
+  vector_group: Dyn11
+sources:
+- kind: genset
+  id: G1
+  bus: MV
+  sn_kva: 1000.0
+  xd_pp: 0.16
+  x_r: 15.0
+- kind: genset
+  id: G2
+  bus: MV
+  sn_kva: 1000.0
+  xd_pp: 0.16
+  x_r: 15.0
+- kind: genset
+  id: G3
+  bus: MV
+  sn_kva: 1000.0
+  xd_pp: 0.16
+  x_r: 15.0
+devices:
+- kind: acb
+  id: Q_A
+  branch: TX_A
+  end: to
+  in_a: 1600.0
+  settings:
+    normal:
+      ir_a: 1250.0
+      tr_s: 12.0
+      isd_x: 4.0
+      tsd_s: 0.4
+- kind: mccb
+  id: Q_A1
+  branch: C_A1
+  end: from
+  in_a: 630.0
+  settings:
+    normal:
+      ir_a: 500.0
+      tr_s: 6.0
+      isd_x: 5.0
+      tsd_s: 0.2
+- kind: mcb
+  id: F_RA1
+  branch: C_RA1
+  end: from
+  rating_a: 63.0
+  curve: C
+- kind: mccb
+  id: Q_A2
+  branch: C_A2
+  end: from
+  in_a: 400.0
+  settings:
+    normal:
+      ir_a: 320.0
+      tr_s: 6.0
+      isd_x: 5.0
+      tsd_s: 0.2
+- kind: acb
+  id: Q_B
+  branch: TX_B
+  end: to
+  in_a: 1600.0
+  settings:
+    normal:
+      ir_a: 1250.0
+      tr_s: 12.0
+      isd_x: 4.0
+      tsd_s: 0.4
+- kind: mccb
+  id: Q_B1
+  branch: C_B1
+  end: from
+  in_a: 400.0
+  settings:
+    normal:
+      ir_a: 250.0
+      tr_s: 6.0
+      isd_x: 5.0
+      tsd_s: 0.2
+- kind: mcb
+  id: F_SB1
+  branch: C_SB1
+  end: from
+  rating_a: 32.0
+  curve: C
+modes:
+- id: normal
+  sources:
+  - G1
+  - G2
+  - G3
+  setting_group: normal
+assumptions:
+- Topology and data read from DXF block attributes by boardcheck; check them against
+  the drawing.
+- One operating mode ('normal') with every source in service was generated; add other
+  modes by hand.

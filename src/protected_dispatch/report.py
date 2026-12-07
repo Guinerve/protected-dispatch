@@ -329,6 +329,12 @@ def to_markdown(r: PipelineResult, figures: list[str] | None = None) -> str:
         L.append("")
         if r.best:
             L.append(f"Lowest-cost fix under the `{pol}` policy: **{r.best.fix.id}**.")
+            full = [f.fix.id for f in r.fixes if sm in f.by_policy[pol]["verified"]]
+            if full:
+                L.append("")
+                L.append(f"Fixes that verify `{sm}` under the `{pol}` policy: "
+                         f"{', '.join(full)}. Where two fixes verify the same modes, the "
+                         "dispatch is identical and the choice rests on the caveats above.")
         else:
             L.append(f"No fix gives a feasible constrained dispatch under the `{pol}` policy.")
         L.append("")

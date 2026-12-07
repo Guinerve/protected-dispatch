@@ -82,7 +82,7 @@ def test_outputs(small_result, tmp_path):
     assert data["claim"]["held"] is True
     assert data["verified_modes"] == r.verified
     md = to_markdown(r)
-    assert "the claim HELD" in md and "—" not in md and "–" not in md
+    assert "the claim HELD" in md and "\u2014" not in md and "\u2013" not in md
 
 
 def test_cli_small(tmp_path):

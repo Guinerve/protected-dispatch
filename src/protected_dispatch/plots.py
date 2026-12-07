@@ -36,8 +36,8 @@ def plot_timeline(r, path: Path) -> Path | None:
                      r.best.by_policy[pol]["verified"]))
     modes = [m.id for m in r.site.modes]
     # no red in the mode palette: red marks unverified intervals
-    palette = ["#4c72b0", "#55a868", "#8172b2", "#64b5cd", "#ccb974", "#8c8c8c", "#dd8452",
-               "#937860", "#2f4f4f", "#b0c4de"]
+    palette = ["#4c72b0", "#55a868", "#2f4f4f", "#64b5cd", "#ccb974", "#937860", "#b39ddb",
+               "#8172b2", "#b0c4de", "#a1c181"]
     colour = {m: palette[i % len(palette)] for i, m in enumerate(modes)}
     s0 = r.unconstrained.schedule
     n, dt = s0.n, s0.dt_h
