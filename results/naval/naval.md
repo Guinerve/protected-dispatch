@@ -43,5 +43,5 @@ Cost = 1 x storage kW + 1 x swing Wh + lambda x peak source ramp (kVA/s). The ra
 * MV relays are represented by Faultline's generic LSI trip unit (inverse-time L and definite-time S elements).
 * Earth faults are not checked (high-resistance earthing; insulation monitoring assumed).
 * Cost weights are illustrative. The ramp term is a proxy for generator stress, not a fuel or wear model.
-* The storage converter rating is set by the pulse peak (about 330 kW for any tau above zero), so the trade-off is energy swing against source ramp.
+* The storage converter rating is set by the pulse peak (317 to 330 kW for any tau above zero), so the trade-off is energy swing against source ramp.
 * tau values are a grid; the true smallest compliant tau lies between grid points.

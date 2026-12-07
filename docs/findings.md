@@ -188,7 +188,7 @@ or the Hunter class. The magazine time constant tau is swept over 13 values from
   tau above zero against a 570 A sure-no-trip current (41 % margin, 10 % required). No tau gives
   a pulse that looks like a fault. The front end is blind to a DC bus fault at every tau, so
   DC-side breakers must clear it; that does not depend on tau.
-* Storage power is set by the pulse peak (329 to 330 kW for any tau above zero). The trade-off
+* Storage power is set by the pulse peak (317 to 330 kW for any tau above zero). The trade-off
   is energy swing (6 to 304 Wh) against the source ramp.
 * With cost = storage kW + swing Wh + lambda x peak ramp, the cost-only choice is tau 0 (no
   magazine, not compliant) for lambda 0.5, 1 and 2; the verified choice is 0.64, 1.0 and 2.0 s,
