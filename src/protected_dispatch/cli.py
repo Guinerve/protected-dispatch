@@ -32,6 +32,22 @@ def _cmd_run(args: argparse.Namespace) -> int:
     return 0 if res.claim["held"] else 1
 
 
+def _cmd_naval(args: argparse.Namespace) -> int:
+    from .naval import naval_study, write_naval
+
+    res = naval_study(args.scenario)
+    out = Path(args.out) if args.out else Path("protected-dispatch-out") / "naval"
+    for f in write_naval(res, out):
+        print(f"wrote {f}")
+    for c in res["choices"]:
+        v = c["constrained"]
+        print(f"lambda {c['lambda']:g}: cost-only tau {c['unconstrained']['tau_s']:g} s "
+              f"(verified: {c['unconstrained']['verified']}); verified tau "
+              f"{'none' if v is None else v['tau_s']}; cost of constraint "
+              f"{c['cost_of_constraint']}")
+    return 0
+
+
 def _cmd_drawing(args: argparse.Namespace) -> int:
     print(f"wrote {make_site_dxf(args.out)}")
     return 0
@@ -51,6 +67,10 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--no-tradeoff", action="store_true", help="skip the lambda sweep")
     r.add_argument("--no-plots", action="store_true", help="do not draw figures")
     r.set_defaults(func=_cmd_run)
+    n = sub.add_parser("naval", help="optional naval variant: magazine time constant check")
+    n.add_argument("scenario", help="naval scenario directory (with scenario.yaml)")
+    n.add_argument("--out", help="output directory (default protected-dispatch-out/naval)")
+    n.set_defaults(func=_cmd_naval)
     d = sub.add_parser("make-drawing", help="write the synthetic site SLD as DXF")
     d.add_argument("out", help="output .dxf path")
     d.set_defaults(func=_cmd_drawing)

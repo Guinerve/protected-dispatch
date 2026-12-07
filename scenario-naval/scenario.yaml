@@ -1,0 +1,12 @@
+# Optional naval variant. Run with: uv run protected-dispatch naval scenario-naval/
+# The plant is Faultline's public-proxy scenario in the sibling repository. It is not the Type 26
+# or the Hunter class and uses no program data.
+naval_scenario: ../../faultline/examples/naval_type26_proxy.yaml
+taus_s: [0.0, 0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.64, 0.8, 1.0, 1.5, 2.0, 3.0]
+cost_per_storage_kw: 1.0      # illustrative cost units per kW of storage converter rating
+cost_per_swing_wh: 1.0      # illustrative cost units per Wh of energy swing
+lambdas: [0.5, 1.0, 2.0, 5.0] # illustrative price of generator stress per kVA/s of peak ramp
+assumptions:
+  - "Cost weights are illustrative. The ramp term is a proxy for generator stress, not a fuel or wear model."
+  - "The storage converter rating is set by the pulse peak (about 330 kW for any tau above zero), so the trade-off is energy swing against source ramp."
+  - "tau values are a grid; the true smallest compliant tau lies between grid points."

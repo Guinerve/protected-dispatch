@@ -1,0 +1,506 @@
+{
+  "scenario": "type26-like-public-proxy",
+  "pulse_load": "laser_100kW_class",
+  "electrical_kw": 333.33333333333337,
+  "supply_kva": 1000.0,
+  "deviation_limit_kw": 50.0,
+  "ramp_limit_pu_per_s": 0.3,
+  "dc_pulse_margin_required": 0.1,
+  "weights": {
+    "cost_per_storage_kw": 1.0,
+    "cost_per_swing_wh": 1.0
+  },
+  "rows": [
+    {
+      "tau_s": 0.0,
+      "storage_kw": 0.0,
+      "swing_wh": 0.0,
+      "max_deviation_kw": 156.4,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 313.3,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": false,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 225.1,
+          "false_trip_margin": 1.532,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 77.428,
+      "verified": false
+    },
+    {
+      "tau_s": 0.05,
+      "storage_kw": 316.9,
+      "swing_wh": 6.24,
+      "max_deviation_kw": 141.0,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 313.3,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": false,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 400.3,
+          "false_trip_margin": 0.424,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 5.47,
+      "verified": false
+    },
+    {
+      "tau_s": 0.1,
+      "storage_kw": 323.3,
+      "swing_wh": 12.61,
+      "max_deviation_kw": 125.6,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 313.3,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": false,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 402.7,
+          "false_trip_margin": 0.415,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 2.878,
+      "verified": false
+    },
+    {
+      "tau_s": 0.2,
+      "storage_kw": 326.5,
+      "swing_wh": 25.34,
+      "max_deviation_kw": 99.2,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 311.2,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": false,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 403.9,
+          "false_trip_margin": 0.411,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 1.476,
+      "verified": false
+    },
+    {
+      "tau_s": 0.3,
+      "storage_kw": 327.6,
+      "swing_wh": 38.08,
+      "max_deviation_kw": 80.5,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 302.2,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": false,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.3,
+          "false_trip_margin": 0.41,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.992,
+      "verified": false
+    },
+    {
+      "tau_s": 0.4,
+      "storage_kw": 328.2,
+      "swing_wh": 50.81,
+      "max_deviation_kw": 67.3,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 287.6,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.5,
+          "false_trip_margin": 0.409,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.748,
+      "verified": false
+    },
+    {
+      "tau_s": 0.5,
+      "storage_kw": 328.5,
+      "swing_wh": 63.54,
+      "max_deviation_kw": 57.7,
+      "deviation_ok": false,
+      "max_ramp_kva_per_s": 270.9,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": false,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.6,
+          "false_trip_margin": 0.409,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.6,
+      "verified": false
+    },
+    {
+      "tau_s": 0.64,
+      "storage_kw": 328.8,
+      "swing_wh": 81.33,
+      "max_deviation_kw": 48.0,
+      "deviation_ok": true,
+      "max_ramp_kva_per_s": 247.7,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": true,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.7,
+          "false_trip_margin": 0.408,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.469,
+      "verified": true
+    },
+    {
+      "tau_s": 0.8,
+      "storage_kw": 329.0,
+      "swing_wh": 101.5,
+      "max_deviation_kw": 40.3,
+      "deviation_ok": true,
+      "max_ramp_kva_per_s": 223.6,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": true,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.8,
+          "false_trip_margin": 0.408,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.376,
+      "verified": true
+    },
+    {
+      "tau_s": 1.0,
+      "storage_kw": 329.2,
+      "swing_wh": 126.13,
+      "max_deviation_kw": 33.5,
+      "deviation_ok": true,
+      "max_ramp_kva_per_s": 198.1,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": true,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.8,
+          "false_trip_margin": 0.408,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.301,
+      "verified": true
+    },
+    {
+      "tau_s": 1.5,
+      "storage_kw": 329.4,
+      "swing_wh": 182.46,
+      "max_deviation_kw": 23.7,
+      "deviation_ok": true,
+      "max_ramp_kva_per_s": 152.5,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": true,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 404.9,
+          "false_trip_margin": 0.408,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.201,
+      "verified": true
+    },
+    {
+      "tau_s": 2.0,
+      "storage_kw": 329.5,
+      "swing_wh": 229.74,
+      "max_deviation_kw": 18.4,
+      "deviation_ok": true,
+      "max_ramp_kva_per_s": 123.3,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": true,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 405.0,
+          "false_trip_margin": 0.407,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.151,
+      "verified": true
+    },
+    {
+      "tau_s": 3.0,
+      "storage_kw": 329.6,
+      "swing_wh": 303.54,
+      "max_deviation_kw": 12.7,
+      "deviation_ok": true,
+      "max_ramp_kva_per_s": 88.8,
+      "ramp_limit_kva_per_s": 300.0,
+      "ramp_ok": true,
+      "mil_std_ok": true,
+      "dc_devices": [
+        {
+          "device": "Q_VSI",
+          "pulse_peak_a": 0.0,
+          "false_trip_margin": null,
+          "ok": true
+        },
+        {
+          "device": "Q_ESS",
+          "pulse_peak_a": 405.0,
+          "false_trip_margin": 0.407,
+          "ok": true
+        }
+      ],
+      "dc_ok": true,
+      "dc_flags": [
+        "VSI blind to DC_MAIN fault"
+      ],
+      "front_end_pulse_didt_a_per_ms": 0.101,
+      "verified": true
+    }
+  ],
+  "choices": [
+    {
+      "lambda": 0.5,
+      "unconstrained": {
+        "tau_s": 0.0,
+        "cost": 156.7,
+        "verified": false,
+        "storage_kw": 0.0,
+        "max_ramp_kva_per_s": 313.3,
+        "max_deviation_kw": 156.4
+      },
+      "constrained": {
+        "tau_s": 0.64,
+        "cost": 534.0,
+        "storage_kw": 328.8,
+        "max_ramp_kva_per_s": 247.7,
+        "max_deviation_kw": 48.0
+      },
+      "cost_of_constraint": 377.3
+    },
+    {
+      "lambda": 1.0,
+      "unconstrained": {
+        "tau_s": 0.0,
+        "cost": 313.3,
+        "verified": false,
+        "storage_kw": 0.0,
+        "max_ramp_kva_per_s": 313.3,
+        "max_deviation_kw": 156.4
+      },
+      "constrained": {
+        "tau_s": 1.0,
+        "cost": 653.4,
+        "storage_kw": 329.2,
+        "max_ramp_kva_per_s": 198.1,
+        "max_deviation_kw": 33.5
+      },
+      "cost_of_constraint": 340.1
+    },
+    {
+      "lambda": 2.0,
+      "unconstrained": {
+        "tau_s": 0.0,
+        "cost": 626.6,
+        "verified": false,
+        "storage_kw": 0.0,
+        "max_ramp_kva_per_s": 313.3,
+        "max_deviation_kw": 156.4
+      },
+      "constrained": {
+        "tau_s": 2.0,
+        "cost": 805.8,
+        "storage_kw": 329.5,
+        "max_ramp_kva_per_s": 123.3,
+        "max_deviation_kw": 18.4
+      },
+      "cost_of_constraint": 179.2
+    },
+    {
+      "lambda": 5.0,
+      "unconstrained": {
+        "tau_s": 3.0,
+        "cost": 1077.1,
+        "verified": true,
+        "storage_kw": 329.6,
+        "max_ramp_kva_per_s": 88.8,
+        "max_deviation_kw": 12.7
+      },
+      "constrained": {
+        "tau_s": 3.0,
+        "cost": 1077.1,
+        "storage_kw": 329.6,
+        "max_ramp_kva_per_s": 88.8,
+        "max_deviation_kw": 12.7
+      },
+      "cost_of_constraint": 0.0
+    }
+  ],
+  "assumptions": [
+    "Bus voltage 6.6 kV, 60 Hz, high-resistance earthed. Not from a public Type 26 source.",
+    "Generator reactances, power factor 0.8, load-step acceptance and the load list are generic assumptions.",
+    "Laser wall-plug efficiency 0.3 is an assumption. The research notes found no primary source for naval laser electrical input.",
+    "MV relays are represented by Faultline's generic LSI trip unit (inverse-time L and definite-time S elements).",
+    "Earth faults are not checked (high-resistance earthing; insulation monitoring assumed).",
+    "Cost weights are illustrative. The ramp term is a proxy for generator stress, not a fuel or wear model.",
+    "The storage converter rating is set by the pulse peak (about 330 kW for any tau above zero), so the trade-off is energy swing against source ramp.",
+    "tau values are a grid; the true smallest compliant tau lies between grid points."
+  ]
+}

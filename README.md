@@ -125,6 +125,26 @@ silent mode was verified in 21. With the base settings it failed in all 12.
 
 ![Fuel and exposure](results/expeditionary-compute-site/tradeoff.png)
 
+## Naval variant (optional)
+
+`uv run protected-dispatch naval scenario-naval/` applies the same idea to a ship. It uses
+Faultline's public-proxy naval scenario (not the Type 26 or the Hunter class): a 333 kW laser
+load behind an energy magazine on a 1000 kVA supply. A controller tuned on cost alone (energy
+swing against generator ramp, illustrative weights) chooses the magazine time constant tau.
+Faultline then checks that tau against the MIL-STD-1399-300 deviation and ramp limits, as
+encoded in Faultline, and against the DC pulse false-trip margin.
+
+| Price of generator ramp | Cost-only tau | Verified | Verified tau | Cost of the constraint |
+|---|---|---|---|---|
+| 0.5 | 0 s (no magazine) | no | 0.64 s | 377 |
+| 1 | 0 s | no | 1.0 s | 340 |
+| 2 | 0 s | no | 2.0 s | 179 |
+| 5 | 3 s | yes | 3 s | 0 |
+
+Taus below 0.64 s break the 50 kW deviation limit. The DC breakers keep at least 41 % false-trip
+margin at every tau, so the MIL-STD limits are the binding check in this proxy. Output:
+[results/naval/naval.md](results/naval/naval.md).
+
 ## What the results mean
 
 * A protection-aware constraint is not free. Here it costs 5 % more fuel, every silent hour and

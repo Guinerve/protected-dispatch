@@ -175,7 +175,32 @@ unconstrained runs. The verified fix reproduces the unconstrained points exactly
 Unconstrained solves at lambda 10 and 30 stopped at the 30 s limit with gaps of 0.85 % and
 1.48 %; differences smaller than the gap are noise.
 
-## 10. What this does and does not show
+## 10. Naval variant
+
+`protected-dispatch naval scenario-naval/` uses Faultline's public-proxy plant (a 333 kW
+electrical laser load, a 1000 kVA supply, a 1000 V DC zone with SSCBs). It is not the Type 26
+or the Hunter class. The magazine time constant tau is swept over 13 values from 0 to 3 s.
+
+* MIL-STD-1399-300 (as encoded in Faultline): tau 0 gives a 156 kW deviation (limit 50 kW) and
+  a 313 kVA/s ramp (limit 300). The smallest compliant grid value is 0.64 s (48.0 kW, 248
+  kVA/s), which matches Faultline's own sizing result.
+* DC false-trip margin: the storage breaker Q_ESS carries about 405 A during the pulse for any
+  tau above zero against a 570 A sure-no-trip current (41 % margin, 10 % required). No tau gives
+  a pulse that looks like a fault. The front end is blind to a DC bus fault at every tau, so
+  DC-side breakers must clear it; that does not depend on tau.
+* Storage power is set by the pulse peak (329 to 330 kW for any tau above zero). The trade-off
+  is energy swing (6 to 304 Wh) against the source ramp.
+* With cost = storage kW + swing Wh + lambda x peak ramp, the cost-only choice is tau 0 (no
+  magazine, not compliant) for lambda 0.5, 1 and 2; the verified choice is 0.64, 1.0 and 2.0 s,
+  at a cost of 377, 340 and 179 units. At lambda 5 the cost-only choice (3 s) is already
+  verified.
+
+The naval result has the same shape as the main one: a controller optimised on cost alone can
+pick an operating point that the protection and power-quality checks reject, and the check is
+cheap enough to sit inside the optimiser's loop. The MIL-STD ramp and pulse-window limits were
+not re-read from the standard (see Faultline's naval documentation).
+
+## 11. What this does and does not show
 
 * It shows that on a plausible synthetic site, built from a drawing through three independent
   tools, a dispatcher free to go silent spends every silent hour in a mode where the first fault
