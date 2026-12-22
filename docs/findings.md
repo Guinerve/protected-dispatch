@@ -72,7 +72,10 @@ Typical counterexamples:
 
 * `BESS`, line-to-line fault at MSB_A: the BESS carries 1506 A (its 1.2 pu limit at 0.69 kV,
   2504 A at 415 V) and trips after 2 s. The incomer Q_A sees 2504 A, below its sure short-time
-  pickup of 5500 A (4 x 1250 A x 1.1), so only its long-time element acts, after about 108 s.
+  pickup of 5500 A (4 x 1250 A x 1.1), so only its long-time element acts, after about 108 s
+  nominal (86 to 129 s with Faultline's tolerances). This is the PV-off case. With PV on, the
+  incomer sees 2733 A in the max case and needs 72 to 108 s, which is the 108 s in the report's
+  counterexample list.
   The whole site goes dark. This is the Narara failure mode in the report.
 * `BESS`, faults at DB_A1: the feeder Q_A1 (sure short-time pickup 2750 A) also sees about
   2504 A and needs 8.8 to 10.3 s. Q_A2 and Q_B1 (lower pickups) clear in time.
