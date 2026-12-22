@@ -21,6 +21,9 @@ protected-dispatch = "protected_dispatch.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8", "ruff>=0.6"]
+figures = [
+    "matplotlib>=3.8",
+]
 
 [tool.uv.sources]
 # The three tools are sibling repositories. They are not on PyPI. CI must check

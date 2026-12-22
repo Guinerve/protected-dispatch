@@ -38,6 +38,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
 ]
+figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "colorama"
@@ -304,6 +305,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
 ]
+figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "fonttools"
@@ -403,6 +405,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
 ]
+figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "iniconfig"
@@ -905,6 +908,9 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+figures = [
+    { name = "matplotlib" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -922,6 +928,7 @@ dev = [
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.6" },
 ]
+figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "pydantic"
