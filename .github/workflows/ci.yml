@@ -1,13 +1,56 @@
 name: CI
 # This repository depends on three sibling repositories through uv path sources
-# (../faultline, ../hushgrid, ../boardcheck). CI checks all four out side by side.
-# Until the sibling repositories are public under the same owner, this workflow cannot
-# fetch them and will fail; run the checks locally instead (see README, "Development").
+# (../faultline, ../hushgrid, ../boardcheck), so the tests need all four side by side.
+#
+# The default GITHUB_TOKEN cannot read other private repositories. The "sibling access" job
+# finds out whether this run can read them:
+#   * yes, if they are public, or if the SIBLING_REPO_TOKEN secret can read their contents:
+#     the full test job runs.
+#   * no: the test job is skipped, and a job named "TESTS NOT RUN" leaves a warning and a
+#     summary. A green run then means that lint passed. It does not mean that tests passed.
+# Lint needs no sibling, so it always runs.
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  lint:
+    name: lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Run the ruff version from uv.lock
+        run: |
+          version=$(grep -A1 '^name = "ruff"$' uv.lock | sed -n 's/^version = "\(.*\)"$/\1/p')
+          uvx "ruff@${version}" check .
+
+  access:
+    name: sibling access
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.probe.outputs.ok }}
+    steps:
+      - id: probe
+        name: Can this run read the three sibling repositories?
+        env:
+          GH_TOKEN: ${{ secrets.SIBLING_REPO_TOKEN || github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          ok=true
+          for repo in faultline hushgrid boardcheck; do
+            if gh api "repos/${OWNER}/${repo}/commits?per_page=1" --silent 2>/dev/null; then
+              echo "${repo}: readable"
+            else
+              echo "${repo}: not readable"
+              ok=false
+            fi
+          done
+          echo "ok=${ok}" >> "$GITHUB_OUTPUT"
+
   test:
+    name: tests (all four repositories)
+    needs: access
+    if: needs.access.outputs.ok == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,18 +60,34 @@ jobs:
         with:
           repository: ${{ github.repository_owner }}/faultline
           path: faultline
+          token: ${{ secrets.SIBLING_REPO_TOKEN || github.token }}
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/hushgrid
           path: hushgrid
+          token: ${{ secrets.SIBLING_REPO_TOKEN || github.token }}
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: ${{ github.repository_owner }}/boardcheck
           path: boardcheck
+          token: ${{ secrets.SIBLING_REPO_TOKEN || github.token }}
+          persist-credentials: false
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
         working-directory: protected-dispatch
-      - run: uv run ruff check .
-        working-directory: protected-dispatch
       - run: uv run pytest -q
         working-directory: protected-dispatch
+
+  tests-not-run:
+    name: TESTS NOT RUN (sibling repositories not readable)
+    needs: access
+    if: needs.access.outputs.ok != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say so
+        run: |
+          msg="The tests did not run. This workflow cannot read faultline, hushgrid and boardcheck. Set the SIBLING_REPO_TOKEN secret or make them public. This is not a test pass."
+          echo "::warning title=Tests not run::${msg}"
+          { echo "## Tests not run"; echo; echo "${msg}"; } >> "$GITHUB_STEP_SUMMARY"
