@@ -204,7 +204,7 @@ Over lambda 0, 1, 3, 10 and 30, the base-design constrained runs stay at 19,967 
 an exposure index of 1,358 to 1,415, against 18,879 to 19,000 L and 462 to 669 for the
 unconstrained runs. The verified fix reproduces the unconstrained points exactly (same MILP).
 Unconstrained solves at lambda 10 and 30 stopped at the 30 s limit with gaps of 0.85 % and
-1.52 %; differences smaller than the gap are noise.
+about 1.5 % (it varies per run); differences smaller than the gap are noise.
 
 ## 10. Naval variant
 

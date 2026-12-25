@@ -213,7 +213,7 @@ The three tools carry their own validation. This table covers the joined result.
 | 1 | 18,879 | 19,967 | 531 | 1,415 | 0.40 % |
 | 3 | 18,959 | 19,967 | 487 | 1,415 | 0.50 % |
 | 10 | 18,996 | 20,081 | 462 | 1,374 | 0.85 % |
-| 30 | 19,000 | 20,203 | 463 | 1,358 | 1.52 % |
+| 30 | 19,000 | 20,203 | 463 | 1,358 | about 1.5 % |
 
 The all-modes solves at 10 and 30 stopped at the 30 s limit, before they reached the 0.5 % target gap. Differences smaller than the gap are noise. The verified-only runs break silence for 9 h at every price.
 
