@@ -11,6 +11,7 @@ from hushgrid import DispatchError, load_site
 from .board import board_step
 from .compare import deltas, mode_hours, unverified_exposure
 from .dispatching import ConstraintInfeasible, DispatchRun, run_constrained, run_unconstrained
+from .load_pickup import check_designs, drawn_loads
 from .mapping import allowed_modes, map_modes
 from .network import NetworkBuild, build_network
 from .overlay import apply_overlay
@@ -38,6 +39,7 @@ class PipelineResult:
     tradeoff: list[dict]
     claim: dict
     site: object = None
+    load_pickup: dict | None = None
     timings: dict = field(default_factory=dict)
 
 
@@ -149,6 +151,14 @@ def run_pipeline(scenario: str | Scenario, *, log: Callable[[str], None] = print
         for r in fixes:
             log(f"    {r.fix.id}: verified ({sc.policy}) {', '.join(r.by_policy[sc.policy]['verified'])}")
 
+    pickup = None
+    if sc.load_pickup:
+        nets = {"base design": net} | {
+            f.id: apply_overlay(net, f.overlay, label=f"fix {f.id}") for f in sc.fixes}
+        pickup = check_designs(nets, drawn_loads(sc.drawing), sc.load_pickup)
+        log("    largest direct start at " + sc.load_pickup.motor_bus + ": " + ", ".join(
+            f"{k} {v['largest_motor_kw']:.0f} kW" for k, v in pickup["designs"].items()))
+
     sweep = None
     if sc.limit_sweep:
         s = sc.limit_sweep
@@ -183,7 +193,7 @@ def run_pipeline(scenario: str | Scenario, *, log: Callable[[str], None] = print
     timings["total_s"] = time.perf_counter() - t0
     log(f"[7] main claim held: {claim['held']}")
     return PipelineResult(sc, build, board, prot, mapping, verified, allowed, unc, con, unver,
-                          dl, fixes, best, sweep, tradeoff, claim, site, timings)
+                          dl, fixes, best, sweep, tradeoff, claim, site, pickup, timings)
 
 
 def _pt(run: DispatchRun) -> dict:

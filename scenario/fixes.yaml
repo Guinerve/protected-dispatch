@@ -26,8 +26,8 @@ fixes:
       Keeps one setting group and lowers the short-time pickups permanently: Q_A and Q_B to
       1.5 x Ir, Q_A1 to 4 x Ir. No group change can lag, because there is none.
     note: >-
-      Faultline does not check load pickup, motor starting or transformer inrush. A 1.5 x Ir
-      (1875 A) short-time pickup on a 1250 A incomer must be checked against them before use.
+      A 1.5 x Ir (1875 A) short-time pickup on a 1250 A incomer sits close to motor starting
+      currents. The report's motor-start check gives the largest motor that can start.
     overlay:
       patch_settings:
         Q_A: {normal: {isd_x: 1.5}}
@@ -66,8 +66,8 @@ fixes:
       Combines the 2 pu for 3 s PCS with moderate pickups in the only setting group: Q_A and
       Q_B to 2 x Ir (2500 A), Q_A1 to 4 x Ir. Less aggressive than 1.5 x Ir on the incomers.
     note: >-
-      Hardware cost, plus the same load-pickup and inrush check as the low-set fix at a higher
-      margin. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS
+      Hardware cost. The incomer pickup stays high enough that the cooling feeder, not the
+      incomer, limits motor starting. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS
       limit of at least 1.5 pu.
     overlay:
       patch_sources:

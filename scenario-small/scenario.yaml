@@ -13,3 +13,11 @@ policy: strict
 silent_policy: breach
 horizon_h: 30
 time_limit_s: 30
+
+load_pickup:                 # motor-start check on the drawn loads; every value is assumed
+  motor_bus: DB_A2           # cooling plant
+  running_pf: 0.9
+  motor_efficiency: 0.94
+  motor_pf: 0.86
+  start_multiple: 7          # direct on line; about 3 with a soft starter
+  start_time_s: 10

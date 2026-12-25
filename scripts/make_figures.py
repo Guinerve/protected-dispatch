@@ -446,9 +446,9 @@ def fig_matrix(r: Race, d: Saved, t: Theme):
 
 FIX_ROWS = [  # (fix id, policy, label, status, status text)
     ("low-set-one-group", "strict", "Lower short-time pickups\n(incomers 4 to 1.5 x Ir)", "ok",
-     "works, needs\na load check"),
+     "works, motors\nto {kw:.0f} kW"),
     ("pcs-2pu-mid-set", "strict", "2 pu inverter and\nincomers at 2 x Ir", "ok",
-     "works, needs\na load check"),
+     "works, motors\nto {kw:.0f} kW"),
     ("island-group", "intended", "Second setting group,\nchange interlocked", "warn",
      "works only\nwith interlock"),
     ("island-group", "strict", "Second setting group,\nchange can lag", "fail", "fails"),
@@ -461,12 +461,14 @@ COSTS = [("fuel_l", "Extra fuel (L)"), ("exposure", "Exposure (index)"),
 
 def fix_costs(d: Saved) -> list[tuple]:
     fixes = {f["id"]: f for f in d.report["remediation"]}
+    pickup = d.report["load_pickup"]["designs"]
     out = []
     for fid, pol, label, status, words in FIX_ROWS:
         e = fixes[fid]["by_policy"][pol]
+        kw = pickup[fid]["largest_motor_kw"]
         works = "BESS" in e["verified"]
         assert works == (status != "fail"), f"{fid} {pol}: wording does not match the result"
-        out.append((fid, pol, label, status, words,
+        out.append((fid, pol, label, status, words.format(kw=kw),
                     [e["deltas"][k]["delta"] for k, _ in COSTS]))
     return out
 
@@ -474,6 +476,7 @@ def fix_costs(d: Saved) -> list[tuple]:
 def fig_remediation(d: Saved, t: Theme):
     rows = fix_costs(d)
     base = [d.report["comparison"][k]["delta"] for k, _ in COSTS]
+    base_kw = d.report["load_pickup"]["designs"]["base design"]["largest_motor_kw"]
     nr = len(rows)
     fig, axes = plt.subplots(1, 4, figsize=(WIDTH_IN, 4.7), layout="constrained", sharey=True,
                              gridspec_kw={"width_ratios": [1, 1, 1, 0.85]})
@@ -515,7 +518,8 @@ def fig_remediation(d: Saved, t: Theme):
     axes[0].set_ylim(-0.6, nr - 0.4)
     suptitle(fig, "Lower pickups remove the whole cost. A bigger inverter alone removes none\n", t)
     fig.text(0.01, 0.925, "Cost of allowing verified modes only, over 96 h. Vertical line: base "
-             "design. Arrow: the fix brings the cost to 0.",
+             "design. kW: largest motor that can start directly (base design "
+             f"{base_kw:.0f} kW).",
              fontsize=BASE_PT - 2, color=t.muted, va="center")
     return fig
 

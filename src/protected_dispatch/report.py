@@ -93,6 +93,7 @@ def to_json(r: PipelineResult) -> dict:
         "comparison": r.deltas,
         "remediation": [f.to_dict() for f in r.fixes],
         "best_fix": r.best.fix.id if r.best else None,
+        "load_pickup": r.load_pickup,
         "limit_sweep": r.sweep,
         "tradeoff": r.tradeoff,
         "claim": r.claim,
@@ -338,6 +339,25 @@ def to_markdown(r: PipelineResult, figures: list[str] | None = None) -> str:
         else:
             L.append(f"No fix gives a feasible constrained dispatch under the `{pol}` policy.")
         L.append("")
+    if r.load_pickup:
+        a, designs = r.load_pickup["assumptions"], r.load_pickup["designs"]
+        L.append(f"### Motor starting at `{a['motor_bus']}`")
+        L.append("")
+        L.append("The largest motor that can start while every other drawn load on the path runs "
+                 f"at full power. Start current {a['start_multiple']:g} x full-load current for "
+                 f"{a['start_time_s']:g} s, running power factor {a['running_pf']:g}, motor "
+                 f"efficiency {a['motor_efficiency']:g} and power factor {a['motor_pf']:g} "
+                 "(assumed). Breakers use the fast edge of their tolerance band, in the worst "
+                 "setting group.")
+        L.append("")
+        L += _table(["Design", "Largest motor (kW)", "Set by", "Setting group",
+                     "Load drawn on the bus (kW)"],
+                    [[k, _f(v["largest_motor_kw"]), v["set_by"], v["group"],
+                      _f(v["installed_kw"])] for k, v in designs.items()])
+        L.append("")
+        L.append("Not checked: voltage dip, the inverter's own limit during a start, and the "
+                 "inrush of any transformer below the LV boards.")
+        L.append("")
     if r.sweep:
         s = sc.limit_sweep
         L.append(f"### {s.source} current-limit sweep (mode `{s.mode}`, base settings)")
@@ -387,8 +407,8 @@ def to_markdown(r: PipelineResult, figures: list[str] | None = None) -> str:
                 L.append(f"* Site {k}: {v}")
     L += [
         ("* Faultline is a phasor-domain screening tool: no 40 to 80 ms inverter settling window, "
-         "no genset AC decrement, generic device curves from standards' device classes, no load "
-         "pickup, motor-start or inrush check."),
+         "no genset AC decrement, generic device curves from standards' device classes. Motor "
+         "starting has a separate, simple check in section 6."),
         "* hushgrid's exposure index is illustrative. It is not a detection model.",
         "* Not a signed protection study or design verification.",
     ]

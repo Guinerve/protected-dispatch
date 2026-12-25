@@ -17,28 +17,13 @@ wheels = [
 
 [[package]]
 name = "boardcheck"
-version = "0.1.0"
-source = { editable = "../boardcheck" }
+version = "0.1.1"
+source = { git = "https://github.com/Guinerve/boardcheck?tag=v0.1.1#3800b773662329918b9d4e62f8a8ca158286a3ad" }
 dependencies = [
     { name = "ezdxf" },
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "ezdxf", specifier = ">=1.1" },
-    { name = "pydantic", specifier = ">=2.6" },
-    { name = "pyyaml", specifier = ">=6" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "numpy", specifier = ">=1.26" },
-    { name = "pytest", specifier = ">=8" },
-    { name = "ruff", specifier = ">=0.6" },
-]
-figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "colorama"
@@ -285,27 +270,13 @@ wheels = [
 [[package]]
 name = "faultline"
 version = "0.2.0"
-source = { editable = "../faultline" }
+source = { git = "https://github.com/Guinerve/faultline?tag=v0.2.0#e0e1f73228c7620f9e7ecda44816711baedeac66" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pydantic" },
     { name = "pyyaml" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "numpy", specifier = ">=1.26" },
-    { name = "pydantic", specifier = ">=2.6" },
-    { name = "pyyaml", specifier = ">=6" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "ruff", specifier = ">=0.6" },
-]
-figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "fonttools"
@@ -382,7 +353,7 @@ wheels = [
 [[package]]
 name = "hushgrid"
 version = "0.1.0"
-source = { editable = "../hushgrid" }
+source = { git = "https://github.com/Guinerve/hushgrid?tag=v0.1.0#d32ac72a9aa81f78340e37e561e99f9049612837" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
@@ -390,22 +361,6 @@ dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "matplotlib", marker = "extra == 'plot'", specifier = ">=3.8" },
-    { name = "numpy", specifier = ">=1.26" },
-    { name = "pyyaml", specifier = ">=6" },
-    { name = "scipy", specifier = ">=1.11" },
-]
-provides-extras = ["plot"]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8" },
-    { name = "ruff", specifier = ">=0.6" },
-]
-figures = [{ name = "matplotlib", specifier = ">=3.8" }]
 
 [[package]]
 name = "iniconfig"
@@ -914,9 +869,9 @@ figures = [
 
 [package.metadata]
 requires-dist = [
-    { name = "boardcheck", editable = "../boardcheck" },
-    { name = "faultline", editable = "../faultline" },
-    { name = "hushgrid", editable = "../hushgrid" },
+    { name = "boardcheck", git = "https://github.com/Guinerve/boardcheck?tag=v0.1.1" },
+    { name = "faultline", git = "https://github.com/Guinerve/faultline?tag=v0.2.0" },
+    { name = "hushgrid", git = "https://github.com/Guinerve/hushgrid?tag=v0.1.0" },
     { name = "matplotlib", marker = "extra == 'plot'", specifier = ">=3.8" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "pyyaml", specifier = ">=6" },

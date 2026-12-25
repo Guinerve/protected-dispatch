@@ -29,6 +29,7 @@ mode-mapping error.
 | `overlay` | Overlay merged into boardcheck's export (below). |
 | `site` | hushgrid site file. It must declare `modes:` whose ids equal the Faultline mode ids. |
 | `board` | `{file, bus}`: a boardcheck board file and the drawing bus it describes. |
+| `load_pickup` | Optional motor-start check: `motor_bus`, `start_multiple`, `start_time_s`, `running_pf`, `motor_efficiency`, `motor_pf`. Loads come from the drawing's `SLD_LOAD` blocks. |
 | `fixes` | File with candidate fixes (`fixes: [{id, title, kind, description, note, overlay}]`). `fix_ids` selects a subset. |
 | `night_source` | Source taken out of every mode for the second check (default `PV`). |
 | `policy` | `strict` (default) or `intended`. |

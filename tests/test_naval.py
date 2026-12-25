@@ -2,17 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import pytest
-
 from protected_dispatch.naval import naval_markdown, naval_study
 
 from .conftest import ROOT
 
 NAVAL = ROOT / "scenario-naval"
-FAULTLINE_EXAMPLE = ROOT.parent / "faultline" / "examples" / "naval_type26_proxy.yaml"
-
-pytestmark = pytest.mark.skipif(not FAULTLINE_EXAMPLE.exists(),
-                                reason="needs the sibling faultline repository")
 
 
 def test_naval_variant():

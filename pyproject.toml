@@ -26,11 +26,10 @@ figures = [
 ]
 
 [tool.uv.sources]
-# The three tools are sibling repositories. They are not on PyPI. CI must check
-# them out next to this repository (see .github/workflows/ci.yml and README).
-faultline = { path = "../faultline", editable = true }
-hushgrid = { path = "../hushgrid", editable = true }
-boardcheck = { path = "../boardcheck", editable = true }
+# The three tools are not on PyPI. Each is pinned to a release tag.
+faultline = { git = "https://github.com/Guinerve/faultline", tag = "v0.2.0" }
+hushgrid = { git = "https://github.com/Guinerve/hushgrid", tag = "v0.1.0" }
+boardcheck = { git = "https://github.com/Guinerve/boardcheck", tag = "v0.1.1" }
 
 [build-system]
 requires = ["hatchling"]

@@ -149,9 +149,37 @@ What the fixes show:
 * **Type B MCBs do not address the failures here**, which are at the main boards and the large
   feeder, not at final circuits.
 * **Settings decide the result.** The low-set fix works at the assumed 1.2 pu PCS limit but
-  puts the incomer short-time pickup at 1875 A on a 1250 A board. Faultline does not check load
-  pickup, motor starting or transformer inrush, so that must be checked before use. The combined
+  puts the incomer short-time pickup at 1875 A on a 1250 A board, close to motor starting
+  currents. The motor-start check below gives the limit. The combined
   fix keeps 2 x Ir (2500 A) but needs at least 1.5 pu from the PCS.
+
+### Motor starting
+
+`load_pickup.py` finds the largest motor that can start at DB_A2 (cooling plant, 180 kW drawn)
+while every other drawn load on the path runs at full power. Loads come from the drawing. Assumed:
+7 x full-load current for 10 s, efficiency 0.94, motor power factor 0.86, running power factor
+0.9. Breakers use the fast edge of their band, in the worst setting group.
+
+| Design | Largest start (kW) | Set by |
+|---|---|---|
+| base, pcs-2pu, type-b-mcbs | 100 | Q_A2, long-time element |
+| low-set-one-group, island-group | 86 | Q_A, short-time pickup 1875 A less 10 % |
+| pcs-2pu-mid-set | 100 | Q_A2, as in the base design |
+
+The base design already limits a direct start to 100 kW, so the low-set fix costs 15 kW more (100.2 to 85.6 kW). The
+result depends on the assumptions:
+
+| Start | base | low-set | mid-set |
+|---|---|---|---|
+| 6 x for 10 s | 120 | 102 | 120 |
+| 7 x for 5 s | 111 | 86 | 111 |
+| 7 x for 15 s | 77 | 77 | 77 |
+| 8 x for 10 s | 86 | 74 | 86 |
+| 3 x (soft starter), 5 to 15 s | 180 | 180 | 180 |
+
+Not checked: voltage dip, the inverter's own current limit during a start, and the inrush of any
+transformer below the LV boards. The drawing has no such transformer. The site's 11 kV
+transformers draw their inrush on the 11 kV side, so the LV incomers do not carry it.
 
 ## 8. Sensitivity of the protection verdict
 
@@ -176,7 +204,7 @@ Over lambda 0, 1, 3, 10 and 30, the base-design constrained runs stay at 19,967 
 an exposure index of 1,358 to 1,415, against 18,879 to 19,000 L and 462 to 669 for the
 unconstrained runs. The verified fix reproduces the unconstrained points exactly (same MILP).
 Unconstrained solves at lambda 10 and 30 stopped at the 30 s limit with gaps of 0.85 % and
-1.48 %; differences smaller than the gap are noise.
+1.52 %; differences smaller than the gap are noise.
 
 ## 10. Naval variant
 
@@ -208,8 +236,9 @@ not re-read from the standard (see Faultline's naval documentation).
 * It shows that on a plausible synthetic site, built from a drawing through three independent
   tools, a dispatcher free to go silent spends every silent hour in a mode where the first fault
   at a main board blacks out the site, and that a protection-aware constraint prevents it.
-* It shows that the cost of the constraint can be removed by a settings change, if the settings
-  survive a load-pickup check, and that a group change only helps with an interlock.
+* It shows that the cost of the constraint can be removed by a settings change, and that
+  the cheapest one also lowers the largest direct motor start from 100 to 86 kW. A group change
+  only helps with an interlock.
 * It does not show that real sites behave this way. Device curves are generic bands, the fault
   solver is phasor-domain, the 40 to 80 ms inverter settling window and genset decrement are not
   modelled, MV protection is not modelled, and the exposure index is illustrative.

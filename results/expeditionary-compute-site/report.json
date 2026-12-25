@@ -26,8 +26,8 @@
     "dv_record": {
       "board_id": "MSB_A",
       "description": "Synthetic 1250 A LV main switchboard for compute hall A: an incomer section with a 1600 A frame ACB, a feeder section with two MCCBs (compute row 1 and cooling plant), and a cable zone. Containerised, naturally ventilated.\n",
-      "generated": "2026-12-07",
-      "tool": "boardcheck 0.1.0",
+      "generated": "2026-12-25",
+      "tool": "boardcheck 0.1.1",
       "status": "pass",
       "route": "Verification by calculation, assembly not over 1600 A (AS/NZS 61439.1:2026 / IEC 61439-1:2020 cl. 10.10.4.3) using the IEC TR 60890 method",
       "route_reason": "TR 60890 calculation route (default when 10.10.4.2 does not apply)",
@@ -999,7 +999,7 @@
     "allowed": null,
     "silent_relaxed": false,
     "objective": 32210.727924,
-    "solve_time_s": 5.447177,
+    "solve_time_s": 5.52847,
     "mip_gap": 0.005,
     "metrics": {
       "fuel_l": 18958.999774,
@@ -1034,7 +1034,7 @@
     ],
     "silent_relaxed": true,
     "objective": 34220.058026,
-    "solve_time_s": 0.023905,
+    "solve_time_s": 0.02372,
     "mip_gap": 0.0,
     "metrics": {
       "fuel_l": 19967.117801,
@@ -1697,7 +1697,7 @@
             ],
             "silent_relaxed": true,
             "objective": 34220.058026,
-            "solve_time_s": 0.023905,
+            "solve_time_s": 0.02372,
             "mip_gap": 0.0,
             "metrics": {
               "fuel_l": 19967.117801,
@@ -1923,7 +1923,7 @@
             ],
             "silent_relaxed": false,
             "objective": 32210.727924,
-            "solve_time_s": 5.434268,
+            "solve_time_s": 5.616598,
             "mip_gap": 0.005,
             "metrics": {
               "fuel_l": 18958.999774,
@@ -2029,7 +2029,7 @@
       "title": "Lower short-time pickups in the only setting group",
       "kind": "settings",
       "description": "Keeps one setting group and lowers the short-time pickups permanently: Q_A and Q_B to 1.5 x Ir, Q_A1 to 4 x Ir. No group change can lag, because there is none.\n",
-      "note": "Faultline does not check load pickup, motor starting or transformer inrush. A 1.5 x Ir (1875 A) short-time pickup on a 1250 A incomer must be checked against them before use.",
+      "note": "A 1.5 x Ir (1875 A) short-time pickup on a 1250 A incomer sits close to motor starting currents. The report's motor-start check gives the largest motor that can start.",
       "overlay": {
         "patch_settings": {
           "Q_A": {
@@ -2384,7 +2384,7 @@
             ],
             "silent_relaxed": false,
             "objective": 32210.727924,
-            "solve_time_s": 5.434268,
+            "solve_time_s": 5.616598,
             "mip_gap": 0.005,
             "metrics": {
               "fuel_l": 18958.999774,
@@ -2515,7 +2515,7 @@
             ],
             "silent_relaxed": false,
             "objective": 32210.727924,
-            "solve_time_s": 5.434268,
+            "solve_time_s": 5.616598,
             "mip_gap": 0.005,
             "metrics": {
               "fuel_l": 18958.999774,
@@ -3063,7 +3063,7 @@
             ],
             "silent_relaxed": true,
             "objective": 34220.058026,
-            "solve_time_s": 0.023905,
+            "solve_time_s": 0.02372,
             "mip_gap": 0.0,
             "metrics": {
               "fuel_l": 19967.117801,
@@ -3283,7 +3283,7 @@
             ],
             "silent_relaxed": true,
             "objective": 34220.058026,
-            "solve_time_s": 0.023905,
+            "solve_time_s": 0.02372,
             "mip_gap": 0.0,
             "metrics": {
               "fuel_l": 19967.117801,
@@ -3917,7 +3917,7 @@
             ],
             "silent_relaxed": true,
             "objective": 34220.058026,
-            "solve_time_s": 0.023905,
+            "solve_time_s": 0.02372,
             "mip_gap": 0.0,
             "metrics": {
               "fuel_l": 19967.117801,
@@ -4137,7 +4137,7 @@
             ],
             "silent_relaxed": true,
             "objective": 34220.058026,
-            "solve_time_s": 0.023905,
+            "solve_time_s": 0.02372,
             "mip_gap": 0.0,
             "metrics": {
               "fuel_l": 19967.117801,
@@ -4338,7 +4338,7 @@
       "title": "2 pu PCS plus moderate short-time pickups",
       "kind": "hardware and settings",
       "description": "Combines the 2 pu for 3 s PCS with moderate pickups in the only setting group: Q_A and Q_B to 2 x Ir (2500 A), Q_A1 to 4 x Ir. Less aggressive than 1.5 x Ir on the incomers.\n",
-      "note": "Hardware cost, plus the same load-pickup and inrush check as the low-set fix at a higher margin. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS limit of at least 1.5 pu.",
+      "note": "Hardware cost. The incomer pickup stays high enough that the cooling feeder, not the incomer, limits motor starting. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS limit of at least 1.5 pu.",
       "overlay": {
         "patch_sources": {
           "BESS": {
@@ -4710,7 +4710,7 @@
             ],
             "silent_relaxed": false,
             "objective": 32210.727924,
-            "solve_time_s": 5.434268,
+            "solve_time_s": 5.616598,
             "mip_gap": 0.005,
             "metrics": {
               "fuel_l": 18958.999774,
@@ -4841,7 +4841,7 @@
             ],
             "silent_relaxed": false,
             "objective": 32210.727924,
-            "solve_time_s": 5.434268,
+            "solve_time_s": 5.616598,
             "mip_gap": 0.005,
             "metrics": {
               "fuel_l": 18958.999774,
@@ -4944,6 +4944,197 @@
     }
   ],
   "best_fix": "low-set-one-group",
+  "load_pickup": {
+    "assumptions": {
+      "motor_bus": "DB_A2",
+      "running_pf": 0.9,
+      "motor_efficiency": 0.94,
+      "motor_pf": 0.86,
+      "start_multiple": 7,
+      "start_time_s": 10
+    },
+    "loads_kw": {
+      "DB_A1": 300.0,
+      "RACK_A1": 30.0,
+      "DB_A2": 180.0,
+      "MSB_B": 150.0,
+      "DB_B1": 60.0,
+      "SKT_B1": 5.0
+    },
+    "designs": {
+      "base design": {
+        "largest_motor_kw": 100.180598,
+        "set_by": "Q_A2",
+        "group": "normal",
+        "installed_kw": 180.0,
+        "whole_load_can_start": false,
+        "devices": [
+          {
+            "device": "Q_A2",
+            "group": "normal",
+            "largest_motor_kw": 100.180598,
+            "downstream_kw": 180.0,
+            "running_a": 278.241094,
+            "current_at_limit_a": 1330.21502,
+            "short_time_pickup_a": 1600.0
+          },
+          {
+            "device": "Q_A",
+            "group": "normal",
+            "largest_motor_kw": 180.0,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 2678.489287,
+            "short_time_pickup_a": 5000.0
+          }
+        ]
+      },
+      "island-group": {
+        "largest_motor_kw": 85.627035,
+        "set_by": "Q_A",
+        "group": "island",
+        "installed_kw": 180.0,
+        "whole_load_can_start": false,
+        "devices": [
+          {
+            "device": "Q_A2",
+            "group": "normal",
+            "largest_motor_kw": 100.180598,
+            "downstream_kw": 180.0,
+            "running_a": 278.241094,
+            "current_at_limit_a": 1330.21502,
+            "short_time_pickup_a": 1600.0
+          },
+          {
+            "device": "Q_A",
+            "group": "normal",
+            "largest_motor_kw": 180.0,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 2678.489287,
+            "short_time_pickup_a": 5000.0
+          },
+          {
+            "device": "Q_A",
+            "group": "island",
+            "largest_motor_kw": 85.627035,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 1687.5,
+            "short_time_pickup_a": 1875.0
+          }
+        ]
+      },
+      "low-set-one-group": {
+        "largest_motor_kw": 85.627035,
+        "set_by": "Q_A",
+        "group": "normal",
+        "installed_kw": 180.0,
+        "whole_load_can_start": false,
+        "devices": [
+          {
+            "device": "Q_A2",
+            "group": "normal",
+            "largest_motor_kw": 100.180598,
+            "downstream_kw": 180.0,
+            "running_a": 278.241094,
+            "current_at_limit_a": 1330.21502,
+            "short_time_pickup_a": 1600.0
+          },
+          {
+            "device": "Q_A",
+            "group": "normal",
+            "largest_motor_kw": 85.627035,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 1687.5,
+            "short_time_pickup_a": 1875.0
+          }
+        ]
+      },
+      "pcs-2pu": {
+        "largest_motor_kw": 100.180598,
+        "set_by": "Q_A2",
+        "group": "normal",
+        "installed_kw": 180.0,
+        "whole_load_can_start": false,
+        "devices": [
+          {
+            "device": "Q_A2",
+            "group": "normal",
+            "largest_motor_kw": 100.180598,
+            "downstream_kw": 180.0,
+            "running_a": 278.241094,
+            "current_at_limit_a": 1330.21502,
+            "short_time_pickup_a": 1600.0
+          },
+          {
+            "device": "Q_A",
+            "group": "normal",
+            "largest_motor_kw": 180.0,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 2678.489287,
+            "short_time_pickup_a": 5000.0
+          }
+        ]
+      },
+      "type-b-mcbs": {
+        "largest_motor_kw": 100.180598,
+        "set_by": "Q_A2",
+        "group": "normal",
+        "installed_kw": 180.0,
+        "whole_load_can_start": false,
+        "devices": [
+          {
+            "device": "Q_A2",
+            "group": "normal",
+            "largest_motor_kw": 100.180598,
+            "downstream_kw": 180.0,
+            "running_a": 278.241094,
+            "current_at_limit_a": 1330.21502,
+            "short_time_pickup_a": 1600.0
+          },
+          {
+            "device": "Q_A",
+            "group": "normal",
+            "largest_motor_kw": 180.0,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 2678.489287,
+            "short_time_pickup_a": 5000.0
+          }
+        ]
+      },
+      "pcs-2pu-mid-set": {
+        "largest_motor_kw": 100.180598,
+        "set_by": "Q_A2",
+        "group": "normal",
+        "installed_kw": 180.0,
+        "whole_load_can_start": false,
+        "devices": [
+          {
+            "device": "Q_A2",
+            "group": "normal",
+            "largest_motor_kw": 100.180598,
+            "downstream_kw": 180.0,
+            "running_a": 278.241094,
+            "current_at_limit_a": 1330.21502,
+            "short_time_pickup_a": 1600.0
+          },
+          {
+            "device": "Q_A",
+            "group": "normal",
+            "largest_motor_kw": 139.194509,
+            "downstream_kw": 510.0,
+            "running_a": 788.349765,
+            "current_at_limit_a": 2250.0,
+            "short_time_pickup_a": 2500.0
+          }
+        ]
+      }
+    }
+  },
   "limit_sweep": [
     {
       "limit_pu": 1.1,
@@ -5248,7 +5439,7 @@
       "silent_violation_h": 0.0,
       "reserve_shortfall_h": 1.0,
       "objective": 44757.0934,
-      "mip_gap": 0.01483,
+      "mip_gap": 0.014849,
       "status": "time limit",
       "mode_hours": {
         "BESS": 24.0,
@@ -5280,7 +5471,7 @@
       "silent_violation_h": 0.0,
       "reserve_shortfall_h": 1.0,
       "objective": 44757.0934,
-      "mip_gap": 0.01483,
+      "mip_gap": 0.014849,
       "status": "time limit",
       "mode_hours": {
         "BESS": 24.0,
@@ -5323,12 +5514,12 @@
     }
   },
   "timings_s": {
-    "network_s": 0.017599,
-    "protection_s": 0.232141,
-    "dispatch_s": 5.472068,
-    "fixes_s": 6.625642,
-    "tradeoff_s": 67.974455,
-    "total_s": 80.641494
+    "network_s": 0.017781,
+    "protection_s": 0.245545,
+    "dispatch_s": 5.553236,
+    "fixes_s": 6.864895,
+    "tradeoff_s": 68.103989,
+    "total_s": 81.129446
   },
   "assumptions": {
     "network": [

@@ -2,7 +2,7 @@
 
 Tests whether a microgrid that goes silent is still protected, and limits its dispatcher to the operating modes that a protection checker has verified. It joins three tools: boardcheck, Faultline and hushgrid.
 
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml) [![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-lightgrey.svg)](#limits)
+[![CI](https://github.com/Guinerve/protected-dispatch/actions/workflows/ci.yml/badge.svg)](https://github.com/Guinerve/protected-dispatch/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml) [![Status: research prototype](https://img.shields.io/badge/status-research%20prototype-lightgrey.svg)](#limits)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-mode-timeline-dark.svg">
@@ -39,7 +39,7 @@ So the dispatcher can end up in its weakest state most often when the threat is 
 | 2. Check every mode | [faultline](https://github.com/Guinerve/faultline) | Solves the faults in each of 7 modes, with PV on and off. A mode is verified only if every rule passes under every setting group. |
 | 3. Dispatch twice | [hushgrid](https://github.com/Guinerve/hushgrid) | Schedules 96 h with every mode allowed, then with verified modes only. |
 | 4. Compare | this one | Counts the hours in unverified modes, and the cost of avoiding them. |
-| 5. Try design fixes | this one | Applies 5 candidate fixes, then checks and dispatches again for each. |
+| 5. Try design fixes | this one | Applies 5 candidate fixes, then checks and dispatches again for each. Finds the largest motor that can still start. |
 | 6. Report | this one | Writes Markdown, JSON and CSV, with every number on this page. |
 
 ## How it works
@@ -74,13 +74,10 @@ A design fix is also an overlay, so it goes through the same check. File formats
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. The other three tools are path dependencies (`../faultline` and so on), so clone all four repositories side by side. They are private for now, so you need read access to each.
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11 or later. `uv` fetches the other three tools from their tagged releases.
 
 ```sh
-mkdir microgrid-tools && cd microgrid-tools
-for r in faultline hushgrid boardcheck protected-dispatch; do
-  git clone https://github.com/Guinerve/$r
-done
+git clone https://github.com/Guinerve/protected-dispatch
 cd protected-dispatch
 uv sync --extra plot
 uv run protected-dispatch run scenario-small/    # 30 h horizon, about 2 s
@@ -140,27 +137,41 @@ With every mode allowed, the dispatcher chose battery only in 10 of 75 low-threa
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/remediation-cost-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/remediation-cost-light.svg">
-  <img alt="Extra fuel, exposure and breach hours for each fix. Lower pickups, and a 2 pu inverter with moderate pickups, bring all three to zero. A second setting group does so only if the group change is interlocked. A 2 pu inverter alone and Type B MCBs leave the cost at 1,008 L, 928 index points and 9 h." src="assets/remediation-cost-light.svg">
+  <img alt="Extra fuel, exposure and breach hours for each fix. Lower pickups, and a 2 pu inverter with moderate pickups, bring all three to zero; motors up to 86 kW and 100 kW can then start directly. A second setting group does so only if the group change is interlocked. A 2 pu inverter alone and Type B MCBs leave the cost at 1,008 L, 928 index points and 9 h." src="assets/remediation-cost-light.svg">
 </picture>
 
 *Two of five fixes verify the silent mode outright, and a third needs an interlock. In those cases the limited schedule equals the free one, so the cost is 0.*
 
 | Fix | Silent mode verified? | Cost of the limit | Open question |
 |---|---|---|---|
-| Incomer short-time pickup 4 to 1.5 x Ir, compute feeder 5 to 4 x Ir | yes | 0 | motor starting and transformer inrush |
-| Inverter 2 pu for 3 s, incomer 2 x Ir, feeder 4 x Ir | yes | 0 | the same check, with more margin; hardware cost |
+| Incomer short-time pickup 4 to 1.5 x Ir, compute feeder 5 to 4 x Ir | yes | 0 | largest direct motor start falls from 100 to 86 kW |
+| Inverter 2 pu for 3 s, incomer 2 x Ir, feeder 4 x Ir | yes | 0 | hardware cost; motor starting stays at 100 kW |
 | Second setting group on islanding | only if the change is interlocked | 0 with interlock, unchanged without | the interlock is not modelled |
 | Inverter 2 pu for 3 s, settings unchanged | no, and still no at 5 pu | unchanged | |
 | Type B MCBs on final circuits | no | unchanged | |
 
 > [!WARNING]
-> **Do not use the 1.5 x Ir pickup without another check.** It puts the short-time pickup at 1,875 A on a 1,250 A incomer. Motor starting or transformer inrush could trip it, and Faultline does not check either one.
+> **Check motor starting before you use the 1.5 x Ir pickup.** It puts the short-time pickup at 1,875 A on a 1,250 A incomer, which is close to normal starting currents. The next section gives the limit for this site.
+
+### Can the site still start its motors?
+
+A lower pickup can trip on a motor start, so the pipeline finds the largest motor that can start at the cooling board while every other drawn load on the path runs at full power.
+
+| Design | Largest direct-on-line start | Set by |
+|---|---|---|
+| Base design | 100 kW | cooling feeder Q_A2, long-time element |
+| Incomer 1.5 x Ir | 86 kW | incomer Q_A, short-time pickup |
+| Inverter 2 pu, incomer 2 x Ir | 100 kW | cooling feeder Q_A2, as before |
+
+*Assumed: start current 7 x full-load current for 10 s, motor efficiency 0.94 and power factor 0.86, running power factor 0.9. Breakers use the fast edge of their tolerance band. The drawing gives the cooling plant as one 180 kW load. At 3 x, a typical soft-starter value, all 180 kW can start at once in every design.*
+
+So the 1.5 x Ir fix costs about 15 % of the direct starting capacity (100.2 to 85.6 kW), and the 2 x Ir fix with a bigger inverter costs none. The check ignores voltage dip and the inverter's own limit during a start. The inrush of the site's 11 kV transformers is not part of it, because the LV incomers do not carry that current when the transformers are energised from 11 kV.
 
 A bigger inverter alone fails because, above about 3 pu, its virtual impedance and the two transformers set the fault current. Line-to-line faults at the boards stay at 3.7 to 4.3 kA, below the incomer's 5.5 kA sure pickup.
 
 ## What the result means and does not mean
 
-**It means** that on this site a dispatcher left free uses an unprotected mode in every required silent hour, and that a list of verified modes prevents it. The price of that list depends on the protection design. Here a settings change could remove it, if the settings pass a load check.
+**It means** that on this site a dispatcher left free uses an unprotected mode in every required silent hour, and that a list of verified modes prevents it. The price of that list depends on the protection design. Here a settings change removes it, and the motor-start check shows what that change costs.
 
 **It does not mean** that real sites behave this way, that the silent mode always fails, or that the winning settings are safe to use. The low exposure numbers do not mean that a site is hard to detect.
 
@@ -175,7 +186,8 @@ The three tools carry their own validation. This table covers the joined result.
 | Battery fault current | 1500 kVA at 0.69 kV and 1.2 pu gives 1,506 A, or 2,504 A at 415 V | hand calculation, agrees |
 | Incomer trip time at 2,504 A | 12 s x 36 / (2504 / 1250)² = 108 s; Faultline gives 86 to 129 s with tolerances | hand calculation, inside the band |
 | Drawing against board file | Circuit ids and 3 frame ratings match; 17.44 kA largest fault against 25 kA Icw | automatic cross-check |
-| Full rerun, 23 December 2026 | Schedules, verdicts and costs identical to the committed ones | reproducibility, same machine |
+| Full rerun, 25 December 2026 | Schedules, verdicts and costs identical to the committed ones | reproducibility, same machine |
+| Motor-start limit, 1.5 x Ir fix | 86 kW from the pickup, the 510 kW drawn load and the assumed motor data | hand calculation in `tests/test_load_pickup.py`, agrees |
 | 36-point protection grid | Silent mode verified in 21 of 36 | sensitivity study |
 | Field data | none | not validated against a real site |
 
@@ -201,7 +213,7 @@ The three tools carry their own validation. This table covers the joined result.
 | 1 | 18,879 | 19,967 | 531 | 1,415 | 0.40 % |
 | 3 | 18,959 | 19,967 | 487 | 1,415 | 0.50 % |
 | 10 | 18,996 | 20,081 | 462 | 1,374 | 0.85 % |
-| 30 | 19,000 | 20,203 | 463 | 1,358 | 1.48 % |
+| 30 | 19,000 | 20,203 | 463 | 1,358 | 1.52 % |
 
 The all-modes solves at 10 and 30 stopped at the 30 s limit, before they reached the 0.5 % target gap. Differences smaller than the gap are noise. The verified-only runs break silence for 9 h at every price.
 
@@ -228,7 +240,7 @@ Below 0.64 s, the tau values tried break the 50 kW deviation limit. The cost wei
 * One synthetic site and one 96 h scenario. Loads, PV, weather and threat windows are made up.
 * Device curves are generic bands from standards' device classes, not makers' curves.
 * Phasor domain only. There is no 40 to 80 ms inverter settling window and no decay of generator fault current. Both matter for fast trips.
-* No medium-voltage protection, and no load-pickup, motor-starting or transformer-inrush check.
+* No medium-voltage protection. The motor-start check is a constant-current screen with assumed motor data: no voltage dip, no inverter limit during a start, and no inrush of transformers below the LV boards.
 * The exposure index is an illustrative proxy. It models no sensor and no detection.
 * The interlock for the second setting group is assumed, not modelled.
 * hushgrid's objective puts no price on a broken silent window. Compare fuel, exposure and breach hours, not objectives.
@@ -237,7 +249,7 @@ Below 0.64 s, the tau values tried break the 50 kW deviation limit. The cost wei
 
 ## Project family
 
-Four related tools. Each works alone except this one, and all are private for now.
+Four related tools. Each works alone except this one.
 
 * [faultline](https://github.com/Guinerve/faultline): does the protection work in every operating mode? Lists the modes that pass, and a counterexample for each failure.
 * [hushgrid](https://github.com/Guinerve/hushgrid): when should the generators run? Trades fuel against an exposure index and a battery reserve, and names the mode of each interval.
@@ -257,7 +269,12 @@ uv run --group figures python scripts/make_figures.py --rerun     # run the pipe
 
 **Figures.** The fault-current figure and the verdict matrix come from a live Faultline run. The matrix's hours column, the timeline, the remediation figure, the pipeline counts and the sensitivity grid read saved results from `results/expeditionary-compute-site/`. With `--rerun`, the script runs the pipeline and the grid again, draws from the new output, and compares it with the saved results. It prints every number it draws, and two runs give identical SVGs.
 
-**CI.** There is no CI badge, because a green run does not always mean that the tests ran. Lint always runs. The tests need the three sibling repositories, and the default GitHub token cannot read private ones. In that case the test job is skipped, and a job named "TESTS NOT RUN" leaves a warning. Until access is set up, run the tests locally.
+**Changing a sibling tool.** The versions are pinned in `pyproject.toml` under `[tool.uv.sources]`. To work on two repositories at once, install your checkout over the pinned one, then use `--no-sync`:
+
+```sh
+uv pip install -e ../faultline
+uv run --no-sync pytest -q
+```
 
 Documentation: [docs/pipeline.md](docs/pipeline.md) (steps, file formats, policies, export gaps) and [docs/findings.md](docs/findings.md) (every result, and what it does not show).
 

@@ -4,7 +4,7 @@
 
 Synthetic 1250 A LV main switchboard for compute hall A: an incomer section with a 1600 A frame ACB, a feeder section with two MCCBs (compute row 1 and cooling plant), and a cable zone. Containerised, naturally ventilated.
 
-* Generated: 2026-12-07 by boardcheck 0.1.0
+* Generated: 2026-12-25 by boardcheck 0.1.1
 * Status: **PASS: the calculation indicates that every stated limit is met (draft, unsigned)**
 * Verification route: Verification by calculation, assembly not over 1600 A (AS/NZS 61439.1:2026 / IEC 61439-1:2020 cl. 10.10.4.3) using the IEC TR 60890 method
 * Why this route: TR 60890 calculation route (default when 10.10.4.2 does not apply)

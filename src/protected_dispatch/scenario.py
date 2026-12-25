@@ -8,6 +8,7 @@ from pathlib import Path
 
 import yaml
 
+from .load_pickup import StartAssumptions
 from .protection import POLICIES
 
 
@@ -50,6 +51,7 @@ class Scenario:
     fixes: list[Fix] = field(default_factory=list)
     tradeoff_lambdas: list[float] = field(default_factory=list)
     limit_sweep: LimitSweep | None = None
+    load_pickup: StartAssumptions | None = None
     description: str = ""
     time_limit_s: float = 120.0
     tradeoff_time_limit_s: float = 30.0
@@ -86,6 +88,12 @@ def load_scenario(path: str | Path) -> Scenario:
         s = c["limit_sweep"]
         sweep = LimitSweep(s["source"], s["mode"], [float(x) for x in s["limits_pu"]],
                            s.get("trip_time_s"))
+    pickup = None
+    if c.get("load_pickup"):
+        try:
+            pickup = StartAssumptions(**c["load_pickup"])
+        except (TypeError, ValueError) as exc:
+            raise ScenarioError(f"scenario.yaml load_pickup: {exc}") from exc
     board = c.get("board") or {}
     return Scenario(
         name=c["name"], root=root, drawing=root / c["drawing"],
@@ -95,7 +103,7 @@ def load_scenario(path: str | Path) -> Scenario:
         horizon_h=c.get("horizon_h"), lam=c.get("lambda"),
         silent_policy=c.get("silent_policy", "breach"), fixes=fixes,
         tradeoff_lambdas=[float(x) for x in c.get("tradeoff_lambdas", [])],
-        limit_sweep=sweep, description=c.get("description", ""),
+        limit_sweep=sweep, load_pickup=pickup, description=c.get("description", ""),
         time_limit_s=float(c.get("time_limit_s", 120.0)),
         tradeoff_time_limit_s=float(c.get("tradeoff_time_limit_s", 30.0)),
     )

@@ -33,7 +33,7 @@ board_msb_a.yaml -> boardcheck dv,    Faultline check: every mode x setting grou
                     fixes.yaml ---------------------+  remediation loop: re-check, re-dispatch
 ```
 
-Policy: `strict` (a mode must pass under its intended setting group and under every other group, with PV in and out of service). Silent policy: `breach`. Run time 80.6 s.
+Policy: `strict` (a mode must pass under its intended setting group and under every other group, with PV in and out of service). Silent policy: `breach`. Run time 81.1 s.
 
 ## 1. Drawing to network
 
@@ -118,7 +118,7 @@ No battery-only mode is verified, so the constrained dispatcher cannot honour th
 | G1+BESS | yes | 70 | 96 |
 | G1+G2+BESS | yes | 2 | 0 |
 
-MIP gap: unconstrained 0.0050, constrained 0.0000. Solve time: 5.4 s and 0.0 s.
+MIP gap: unconstrained 0.0050, constrained 0.0000. Solve time: 5.5 s and 0.0 s.
 
 ## 5. Comparison
 
@@ -163,16 +163,31 @@ Fixes are ranked by emission-control breach hours, then by objective. The object
 
 * **island-group**: Setting group 'island' applied when the site enters a set-free or one-set mode. Adds a second setting group to the incomers Q_A and Q_B (short-time pickup 1.5 x Ir instead of 4 x Ir) and to the compute feeder Q_A1 (4 x Ir instead of 5 x Ir). The modes BESS and G1 intend the island group. Under the strict policy the old group must also be safe, because the group change can lag the mode change. Caveat: Needs a group-change command from the site controller to every trip unit.
   Remaining counterexample in `BESS`: source-overload race, LL at MSB_B: BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply
-* **low-set-one-group**: Lower short-time pickups in the only setting group. Keeps one setting group and lowers the short-time pickups permanently: Q_A and Q_B to 1.5 x Ir, Q_A1 to 4 x Ir. No group change can lag, because there is none. Caveat: Faultline does not check load pickup, motor starting or transformer inrush. A 1.5 x Ir (1875 A) short-time pickup on a 1250 A incomer must be checked against them before use.
+* **low-set-one-group**: Lower short-time pickups in the only setting group. Keeps one setting group and lowers the short-time pickups permanently: Q_A and Q_B to 1.5 x Ir, Q_A1 to 4 x Ir. No group change can lag, because there is none. Caveat: A 1.5 x Ir (1875 A) short-time pickup on a 1250 A incomer sits close to motor starting currents. The report's motor-start check gives the largest motor that can start.
 * **pcs-2pu**: Grid-forming PCS with a 2 pu short-time current rating for 3 s. Replaces the BESS power conversion system with one that holds 2.0 pu for 3 s (an oversized PCS or a fault-current module). Protection settings unchanged. Caveat: Hardware cost; the 2 pu for 3 s figure is a design target, not a product's rating.
   Remaining counterexample in `BESS`: source-overload race, LL at MSB_B: BESS carries 2510 A and shuts down after 3 s, before Q_B isolates the fault (41.6 s); the healthy part of the system loses supply
 * **type-b-mcbs**: Type B MCBs on the final circuits. Changes the rack circuit F_RA1 and the socket circuit F_SB1 from Type C to Type B (magnetic band 3 to 5 In instead of 5 to 10 In). Caveat: Cheap; included to test whether it addresses the counterexamples that occur here.
   Remaining counterexample in `BESS`: source-overload race, LL at MSB_B: BESS carries 1506 A and shuts down after 2 s, before Q_B isolates the fault (108 s); the healthy part of the system loses supply
-* **pcs-2pu-mid-set**: 2 pu PCS plus moderate short-time pickups. Combines the 2 pu for 3 s PCS with moderate pickups in the only setting group: Q_A and Q_B to 2 x Ir (2500 A), Q_A1 to 4 x Ir. Less aggressive than 1.5 x Ir on the incomers. Caveat: Hardware cost, plus the same load-pickup and inrush check as the low-set fix at a higher margin. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS limit of at least 1.5 pu.
+* **pcs-2pu-mid-set**: 2 pu PCS plus moderate short-time pickups. Combines the 2 pu for 3 s PCS with moderate pickups in the only setting group: Q_A and Q_B to 2 x Ir (2500 A), Q_A1 to 4 x Ir. Less aggressive than 1.5 x Ir on the incomers. Caveat: Hardware cost. The incomer pickup stays high enough that the cooling feeder, not the incomer, limits motor starting. The sensitivity grid (results/.../sensitivity.md) shows this setting needs a PCS limit of at least 1.5 pu.
 
 Lowest-cost fix under the `strict` policy: **low-set-one-group**.
 
 Fixes that verify `BESS` under the `strict` policy: low-set-one-group, pcs-2pu-mid-set. Where two fixes verify the same modes, the dispatch is identical and the choice rests on the caveats above.
+
+### Motor starting at `DB_A2`
+
+The largest motor that can start while every other drawn load on the path runs at full power. Start current 7 x full-load current for 10 s, running power factor 0.9, motor efficiency 0.94 and power factor 0.86 (assumed). Breakers use the fast edge of their tolerance band, in the worst setting group.
+
+| Design | Largest motor (kW) | Set by | Setting group | Load drawn on the bus (kW) |
+|---|---|---|---|---|
+| base design | 100 | Q_A2 | normal | 180 |
+| island-group | 86 | Q_A | island | 180 |
+| low-set-one-group | 86 | Q_A | normal | 180 |
+| pcs-2pu | 100 | Q_A2 | normal | 180 |
+| type-b-mcbs | 100 | Q_A2 | normal | 180 |
+| pcs-2pu-mid-set | 100 | Q_A2 | normal | 180 |
+
+Not checked: voltage dip, the inverter's own limit during a start, and the inrush of any transformer below the LV boards.
 
 ### BESS current-limit sweep (mode `BESS`, base settings)
 
@@ -234,6 +249,6 @@ Each solve stops at a 0.5 % MIP gap or after 30 s; the achieved gap is listed. D
 * Site ambient: synthetic dry-season temperature and an illustrative two-level background noise floor
 * Site load: synthetic: flat compute load + daytime activity + temperature-driven cooling; not measured and not military data
 * Site pv: synthetic clear-sky PV shape (dry season, 12.5 S) with random daily cloud; not measured
-* Faultline is a phasor-domain screening tool: no 40 to 80 ms inverter settling window, no genset AC decrement, generic device curves from standards' device classes, no load pickup, motor-start or inrush check.
+* Faultline is a phasor-domain screening tool: no 40 to 80 ms inverter settling window, no genset AC decrement, generic device curves from standards' device classes. Motor starting has a separate, simple check in section 6.
 * hushgrid's exposure index is illustrative. It is not a detection model.
 * Not a signed protection study or design verification.
